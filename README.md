@@ -79,6 +79,17 @@ git remote add origin YOUR_REPOSITORY_URL
 git push -u origin main
 ```
 
+## Day-Wise Wipro TalentNext Submission Structure
+
+- [Day-01-Spring-REST](Day-01-Spring-REST/) — Core REST controllers, CORS, and Student entity
+- [Day-02-Spring-Data-JPA](Day-02-Spring-Data-JPA/) — MySQL `studentdb` config and `StudentRepository`
+- [Day-03-JPA-Advanced](Day-03-JPA-Advanced/) — Pagination, sorting, DTOs, and `StudentService`
+- [Day-04-Exception-Handling](Day-04-Exception-Handling/) — `@RestControllerAdvice` & Jakarta Bean Validation
+- [Day-05-Spring-Testing](Day-05-Spring-Testing/) — JUnit 5, Mockito & MockMvc tests
+- [Day-15-React-Components](Day-15-React-Components/) — React + Vite components, hooks, login & Axios integration
+- `Day-24-TypeScript/` — *(Blank placeholder — not yet implemented)*
+- `Day-25-Angular-CLI/` — *(Blank placeholder — not yet implemented)*
+
 ## Documentation
 
 - [**Complete Interview, Viva & Code Explanation Guide (Start Here!)**](documentation/COMPLETE_INTERVIEW_AND_CODE_GUIDE.md)

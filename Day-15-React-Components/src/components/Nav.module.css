@@ -1,0 +1,105 @@
+.nav {
+  position: absolute;
+  top: var(--edge);
+  left: var(--edge);
+  right: var(--edge);
+  z-index: 4;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  opacity: 0;
+}
+
+.brand {
+  font-family: var(--font-sans);
+  font-size: calc(22 * var(--u));
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: var(--white);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.pill,
+.menuBtn {
+  position: relative;
+  height: var(--nav-h);
+  border-radius: var(--pill-radius);
+  background: var(--glass-fill);
+  backdrop-filter: blur(12px);
+  display: inline-flex;
+  align-items: center;
+  color: var(--white);
+  font-family: var(--font-sans);
+  font-size: var(--nav-size);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.pill::before,
+.menuBtn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(
+    100deg,
+    var(--glass-edge) 0%,
+    var(--glass-edge-soft) 22%,
+    var(--glass-edge-soft) 78%,
+    var(--glass-edge) 100%
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.pill {
+  padding: 0 calc(28 * var(--u));
+  gap: calc(31 * var(--u));
+}
+
+.link {
+  color: var(--white);
+  text-decoration: none;
+  font-size: var(--nav-size);
+  letter-spacing: -0.02em;
+  transition: opacity 200ms var(--ease-out);
+}
+
+.link:hover {
+  opacity: 0.6;
+}
+
+.menuBtn {
+  padding: 0 calc(24 * var(--u));
+  border: none;
+  cursor: pointer;
+  transition: background 200ms var(--ease-out);
+}
+
+.menuBtn:hover {
+  background: var(--glass-fill-strong);
+}
+
+@media (max-width: 1023px) {
+  .nav {
+    top: calc(47 * var(--u));
+  }
+
+  .pill {
+    display: none;
+  }
+
+  .menuBtn {
+    height: calc(43 * var(--u));
+    padding: 0 calc(20 * var(--u));
+    background: var(--glass-fill-strong);
+    font-size: calc(16 * var(--u));
+  }
+}
