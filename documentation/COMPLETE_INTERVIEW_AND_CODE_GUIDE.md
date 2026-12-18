@@ -53,7 +53,7 @@ Imagine you fill out the form on `http://localhost:5173/add` and click **Registe
 ## 3. File-by-File Deep Dive (Code, Concepts, Common Errors & Alternatives)
 
 ### A. `Student.java` — The Database Entity
-**Path:** `backend/student-management/src/main/java/com/wipro/studentmanagement/entity/Student.java`
+**Path:** `Day-01-Spring-REST/src/backend/student-management/src/main/java/com/wipro/studentmanagement/entity/Student.java`
 
 - **Why we need it:** Java works with *objects*, while MySQL works with *tables and rows*. `Student.java` bridges the two using **ORM (Object-Relational Mapping)**.
 
@@ -229,8 +229,8 @@ public class StudentService {
 ### G. `CorsConfig.java`, `.env`, & `application.properties`
 **Paths:**
 - `backend/.../config/CorsConfig.java`
-- `backend/student-management/.env`
-- `backend/student-management/src/main/resources/application.properties`
+- `Day-01-Spring-REST/src/backend/student-management/.env`
+- `Day-01-Spring-REST/src/backend/student-management/src/main/resources/application.properties`
 
 - **What is CORS and why did we need `CorsConfig`?**
   - Browsers enforce the **Same-Origin Policy**: JavaScript running on `http://localhost:5173` cannot read responses from `http://localhost:8082` unless the backend explicitly replies with `Access-Control-Allow-Origin`.
@@ -258,11 +258,11 @@ public class StudentService {
 - **Controller Slice Test (`StudentControllerTest`):**
   - Uses `@WebMvcTest(StudentController.class)` + `MockMvc` + `@MockitoBean`.
   - Simulates real HTTP requests (`mockMvc.perform(post("/api/students")...)`) and asserts HTTP status codes (`201`, `400`, `200`, `404`, `204`) and JSON fields (`jsonPath`) without needing MySQL running.
-- **Command to run:** `.\mvnw.cmd test -o` inside `backend/student-management`.
+- **Command to run:** `.\mvnw.cmd test -o` inside `Day-01-Spring-REST/src/backend/student-management`.
 
 ---
 
-### I. React Frontend Files (`frontend/student-management-ui/src/`)
+### I. React Frontend Files (`Day-15-React-Components/src/frontend/student-management-ui/src/`)
 
 | File | Responsibility & Key Concepts | Alternative |
 | :--- | :--- | :--- |

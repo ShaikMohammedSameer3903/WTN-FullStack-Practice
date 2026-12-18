@@ -6,7 +6,7 @@
 
 ## Running Backend Tests
 ```powershell
-cd backend\student-management
+cd Day-01-Spring-REST\src\backend\student-management
 .\mvnw.cmd test
 ```
 

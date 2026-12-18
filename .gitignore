@@ -11,16 +11,16 @@ npm-debug.log*
 application-local.properties
 
 # Backend / Java / Maven
-backend/**/target/
-backend/**/.mvn/wrapper/maven-wrapper.jar
+**/target/
+**/.mvn/wrapper/maven-wrapper.jar
 *.class
 *.jar
 *.war
 
 # Frontend / Node
-frontend/**/node_modules/
-frontend/**/dist/
-frontend/**/.vite/
+**/node_modules/
+**/dist/
+**/.vite/
 
 # IDE & OS
 .idea/
@@ -29,5 +29,8 @@ frontend/**/.vite/
 .classpath
 .project
 .settings/
+**/.classpath
+**/.project
+**/.settings/
 .DS_Store
 Thumbs.db
