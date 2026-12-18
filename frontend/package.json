@@ -1,0 +1,10 @@
+{
+  "name": "student-management-frontend-wrapper",
+  "private": true,
+  "scripts": {
+    "dev": "npm --prefix student-management-ui run dev",
+    "start": "npm --prefix student-management-ui run dev",
+    "build": "npm --prefix student-management-ui run build",
+    "postinstall": "npm --prefix student-management-ui install"
+  }
+}

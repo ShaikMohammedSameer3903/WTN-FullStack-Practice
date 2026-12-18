@@ -1,0 +1,74 @@
+{
+  "info": {
+    "name": "Student Management System API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Register Student",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentName\": \"Sameer Khan\",\n  \"department\": \"CSE\",\n  \"email\": \"sameer.khan@wipro.edu\",\n  \"marks\": 89\n}"
+        },
+        "url": { "raw": "http://localhost:8082/api/students", "protocol": "http", "host": ["localhost"], "port": "8082", "path": ["api", "students"] }
+      }
+    },
+    {
+      "name": "Get All Students (Paginated)",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "http://localhost:8082/api/students?page=0&size=10&sortBy=studentId&sortDir=asc", "protocol": "http", "host": ["localhost"], "port": "8082", "path": ["api", "students"], "query": [{"key": "page", "value": "0"}, {"key": "size", "value": "10"}, {"key": "sortBy", "value": "studentId"}, {"key": "sortDir", "value": "asc"}] }
+      }
+    },
+    {
+      "name": "Get Student By ID",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "http://localhost:8082/api/students/1", "protocol": "http", "host": ["localhost"], "port": "8082", "path": ["api", "students", "1"] }
+      }
+    },
+    {
+      "name": "Update Student",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentName\": \"Sameer Khan\",\n  \"department\": \"IT\",\n  \"email\": \"sameer.khan@wipro.edu\",\n  \"marks\": 93\n}"
+        },
+        "url": { "raw": "http://localhost:8082/api/students/1", "protocol": "http", "host": ["localhost"], "port": "8082", "path": ["api", "students", "1"] }
+      }
+    },
+    {
+      "name": "Search Students By Name",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "http://localhost:8082/api/students/search?name=Sameer", "protocol": "http", "host": ["localhost"], "port": "8082", "path": ["api", "students", "search"], "query": [{"key": "name", "value": "Sameer"}] }
+      }
+    },
+    {
+      "name": "Filter By Department",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "http://localhost:8082/api/students/department/CSE", "protocol": "http", "host": ["localhost"], "port": "8082", "path": ["api", "students", "department", "CSE"] }
+      }
+    },
+    {
+      "name": "Marks Greater Than",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "http://localhost:8082/api/students/marks-greater-than?marks=80", "protocol": "http", "host": ["localhost"], "port": "8082", "path": ["api", "students", "marks-greater-than"], "query": [{"key": "marks", "value": "80"}] }
+      }
+    },
+    {
+      "name": "Delete Student",
+      "request": {
+        "method": "DELETE",
+        "url": { "raw": "http://localhost:8082/api/students/1", "protocol": "http", "host": ["localhost"], "port": "8082", "path": ["api", "students", "1"] }
+      }
+    }
+  ]
+}
