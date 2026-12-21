@@ -1,0 +1,56 @@
+name: Full-Stack CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  backend-tests:
+    name: Spring Boot Build & Tests (Day 01 & Day 05)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Day-01-Spring-REST
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      - name: Make Maven Wrapper executable
+        run: chmod +x mvnw
+
+      - name: Run Maven compile and tests
+        run: ./mvnw -B test
+
+  frontend-build:
+    name: React + Vite Build (Day 15)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Day-15-React-Components
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+          cache-dependency-path: Day-15-React-Components/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build production bundle
+        run: npm run build

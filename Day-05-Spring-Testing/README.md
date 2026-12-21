@@ -1,37 +1,55 @@
-# Day 05 — Spring Testing & Mocking (JUnit 5, Mockito & MockMvc)
+Day 05 - Spring Testing and Mocking
+====================================
 
-## Objective
-Verify business logic and REST API endpoints automatically using **JUnit 5**, **Mockito**, and **Spring MockMvc** without depending on a live MySQL server.
+Goal
+----
 
-## Concepts Covered
-- Unit testing vs Integration / Controller slice testing
+Test the backend business logic, JWT security, and REST endpoints using JUnit 5, Mockito, and Spring MockMvc without needing a live MySQL server.
+
+Topics Practiced
+----------------
+
+- Unit tests vs controller slice tests
 - Mockito annotations (`@Mock`, `@InjectMocks`, `@MockitoBean`)
-- Stubbing & verification (`when(...).thenReturn(...)`, `verify(...)`, `never()`)
-- `@WebMvcTest` and `MockMvc` for testing HTTP status codes and JSON responses
+- Stubbing and verification (`when(...).thenReturn(...)`, `verify(...)`, `never()`)
+- `@WebMvcTest` and `MockMvc` for checking HTTP status codes, JWT auth, and JSON fields
 
-## Prerequisites
-- Java 21 LTS
-- Maven Wrapper (`mvnw.cmd`) in `Day-01-Spring-REST/src/backend/student-management`
+What You Need
+-------------
 
-## Technologies Used
+- Java 21
+- Maven Wrapper (`mvnw.cmd`) inside `Day-01-Spring-REST/`
+
+Tech Stack
+----------
+
 - JUnit 5 (Jupiter)
 - Mockito
-- Spring Boot Test (`@WebMvcTest`, `MockMvc`)
+- Spring Boot Test (`@WebMvcTest`, `MockMvc`) and Spring Security Test
 
-## Folder Structure
+Folder Layout
+-------------
+
 ```text
 Day-05-Spring-Testing/
 ├── src/
-│   └── SOURCE_INDEX.md   # Points to canonical test files in Day-01-Spring-REST/src/backend/student-management/src/test
+│   └── SOURCE_INDEX.md
 ├── screenshots/
 └── README.md
 ```
 
-## Implementation Explanation
-- `StudentServiceTest.java` (7 unit tests): Uses `@ExtendWith(MockitoExtension.class)` with mocked `StudentRepository` and `StudentMapper` to test `createStudent` (success & duplicate email), `getStudentById` (success & not found), `updateStudent`, and `deleteStudent` (success & not found).
-- `StudentControllerTest.java` (5 slice tests): Uses `@WebMvcTest(StudentController.class)` and `MockMvc` to verify `POST /api/students` (`201 Created` & `400 Bad Request`), `GET /api/students` (`200 OK`), `GET /api/students/99` (`404 Not Found`), and `DELETE /api/students/1` (`204 No Content`).
+`SOURCE_INDEX.md` points directly to the test files inside `Day-01-Spring-REST/src/test/`.
 
-## Important Code Explanation
+How It Works
+------------
+
+- `StudentServiceTest.java` (11 unit tests) uses `@ExtendWith(MockitoExtension.class)` with mocked `StudentRepository` and `StudentMapper` to test student creation, duplicate email errors, pagination and sort field bounds, stats calculation, lookup by ID, updates, and deletion.
+- `StudentControllerTest.java` (14 slice tests) uses `@WebMvcTest(StudentController.class)` and `MockMvc` with `SecurityConfig` and `JwtService` imported to verify `401` when no token is sent, `201`, `400` validation, sort field, and malformed JSON errors, `200` list and `/stats`, `404`, and `204`.
+- `AuthControllerTest.java` (3 slice tests) checks `POST /api/auth/login` returning a JWT on valid credentials, `401` on invalid credentials, and `400` on blank fields.
+
+Code Snippet
+------------
+
 ```java
 @Test
 void createStudent_DuplicateEmail_ThrowsException() {
@@ -41,35 +59,40 @@ void createStudent_DuplicateEmail_ThrowsException() {
     verify(studentRepository, never()).save(any());
 }
 ```
-- `when(...).thenReturn(true)`: Simulates an existing email in the database without hitting MySQL.
-- `verify(..., never()).save(any())`: Proves no duplicate record is ever saved.
 
-## Execution Steps
+- `when(...).thenReturn(true)` simulates an existing email without touching MySQL.
+- `verify(..., never()).save(any())` confirms `save()` is never called when a duplicate is found.
+
+How to Run
+----------
+
 ```powershell
-cd Day-01-Spring-REST\src\backend\student-management
-.\mvnw.cmd test -o
+cd Day-01-Spring-REST
+.\mvnw.cmd test
 ```
 
-## Expected Output
+Expected Output
+---------------
+
 ```text
-Tests run: 5, Failures: 0, Errors: 0, Skipped: 0 -- StudentControllerTest
-Tests run: 7, Failures: 0, Errors: 0, Skipped: 0 -- StudentServiceTest
-Tests run: 12, Failures: 0, Errors: 0, Skipped: 0
+Tests run: 3, Failures: 0, Errors: 0, Skipped: 0 -- AuthControllerTest
+Tests run: 14, Failures: 0, Errors: 0, Skipped: 0 -- StudentControllerTest
+Tests run: 11, Failures: 0, Errors: 0, Skipped: 0 -- StudentServiceTest
+Tests run: 28, Failures: 0, Errors: 0, Skipped: 0
 BUILD SUCCESS
 ```
 
-## Screenshots
-*(No screenshots captured yet for Day 05. Capture the following manually into `Day-05-Spring-Testing/screenshots/`:)*
-- `01-junit-test-code.png` — `StudentServiceTest.java` in editor
-- `02-mockito-test-code.png` — `StudentControllerTest.java` (`MockMvc`) in editor
-- `03-maven-test-execution.png` — Running `.\mvnw.cmd test -o` in PowerShell
-- `04-test-results.png` — `Tests run: 12, Failures: 0` `BUILD SUCCESS` summary
+Screenshots
+-----------
 
-## What I Learned
-- Why constructor injection makes classes trivial to unit test with Mockito.
-- The difference between fast isolated `@Mock` unit tests and HTTP-layer `@WebMvcTest` tests.
+Save screenshots manually in `Day-05-Spring-Testing/screenshots/`:
+- `01-junit-test-code.png` (`StudentServiceTest.java`)
+- `02-mockito-test-code.png` (`StudentControllerTest.java`)
+- `03-maven-test-execution.png` (Running `.\mvnw.cmd test` in PowerShell)
+- `04-test-results.png` (`Tests run: 25, Failures: 0` build summary)
 
-## GitHub Submission Details
-- **Repository:** `https://github.com/ShaikMohammedSameer3903/wtn_fullstack-practice_klu`
-- **Branch:** `main`
-- **Suggested Commit:** `Day 05: Complete Spring Testing practical with screenshots`
+Notes From Today
+----------------
+
+- Constructor injection makes it easy to pass mock repositories into `StudentService` during unit tests.
+- `@Mock` unit tests run in milliseconds, while `@WebMvcTest` checks HTTP routes, validation, and security filters together.

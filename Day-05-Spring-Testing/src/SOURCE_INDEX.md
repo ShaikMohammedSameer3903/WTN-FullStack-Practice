@@ -1,6 +1,9 @@
-# Source Reference — Day 05: Spring Testing & Mocking
+Day 05 Source Files
+===================
 
-To keep a single canonical backend without duplicate Java code, all test files for Day 05 live inside [`Day-01-Spring-REST/src/backend/student-management/`](../../Day-01-Spring-REST/src/backend/student-management/):
+To avoid duplicate Java test files, the Day 05 tests live in [Day-01-Spring-REST](../../Day-01-Spring-REST/):
 
-- `src/test/java/com/wipro/studentmanagement/service/StudentServiceTest.java` (7 JUnit 5 + Mockito unit tests)
-- `src/test/java/com/wipro/studentmanagement/controller/StudentControllerTest.java` (5 `@WebMvcTest` + `MockMvc` slice tests)
+- `Day-01-Spring-REST/src/test/java/com/wipro/studentmanagement/service/StudentServiceTest.java` (11 JUnit 5 + Mockito unit tests)
+- `Day-01-Spring-REST/src/test/java/com/wipro/studentmanagement/controller/StudentControllerTest.java` (14 `@WebMvcTest` + `MockMvc` slice tests)
+- `Day-01-Spring-REST/src/test/java/com/wipro/studentmanagement/controller/AuthControllerTest.java` (3 login endpoint tests)
+- `Day-01-Spring-REST/src/test/resources/application.properties` (test-only auth and JWT properties)

@@ -1,8 +1,9 @@
-# Source Reference — Day 04: Exception Handling & REST API Validation
+Day 04 Source Files
+===================
 
-To keep a single canonical backend without duplicate Java code, all source files for Day 04 live inside [`Day-01-Spring-REST/src/backend/student-management/`](../../Day-01-Spring-REST/src/backend/student-management/):
+To avoid duplicate Java files, the Day 04 code lives in [Day-01-Spring-REST](../../Day-01-Spring-REST/):
 
-- `src/main/java/com/wipro/studentmanagement/exception/StudentNotFoundException.java`
-- `src/main/java/com/wipro/studentmanagement/exception/DuplicateStudentException.java`
-- `src/main/java/com/wipro/studentmanagement/exception/GlobalExceptionHandler.java` (`@RestControllerAdvice` + `@ExceptionHandler`)
-- `src/main/java/com/wipro/studentmanagement/dto/StudentRequest.java` (`@NotBlank`, `@Email`, `@NotNull`, `@Min`, `@Max` with `@Valid`)
+- `Day-01-Spring-REST/src/main/java/com/wipro/studentmanagement/exception/StudentNotFoundException.java`
+- `Day-01-Spring-REST/src/main/java/com/wipro/studentmanagement/exception/DuplicateStudentException.java`
+- `Day-01-Spring-REST/src/main/java/com/wipro/studentmanagement/exception/GlobalExceptionHandler.java`
+- `Day-01-Spring-REST/src/main/java/com/wipro/studentmanagement/dto/StudentRequest.java`

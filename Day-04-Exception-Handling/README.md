@@ -1,34 +1,53 @@
-# Day 04 — Exception Handling & REST API Validation
+Day 04 - Exception Handling and API Validation
+==============================================
 
-## Objective
-Enforce input validation on student requests using Jakarta Bean Validation and handle errors globally using custom exceptions and `@RestControllerAdvice`.
+Goal
+----
 
-## Concepts Covered
-- Jakarta Bean Validation (`@NotBlank`, `@Email`, `@NotNull`, `@Min`, `@Max`, `@Valid`)
-- Custom runtime exceptions (`StudentNotFoundException`, `DuplicateStudentException`)
-- Global exception interception (`@RestControllerAdvice`, `@ExceptionHandler`)
-- Consistent HTTP error status codes (`400 Bad Request`, `404 Not Found`, `409 Conflict`)
+Validate incoming student requests with Jakarta Bean Validation and handle errors in one place using custom exceptions and `@RestControllerAdvice`.
 
-## Prerequisites
-- Day 01 backend running (`Day-01-Spring-REST/src/backend/student-management`)
+Topics Practiced
+----------------
 
-## Technologies Used
+- Validation annotations (`@NotBlank`, `@Email`, `@NotNull`, `@Min`, `@Max`, `@Size`, `@Valid`)
+- Custom exceptions (`StudentNotFoundException`, `DuplicateStudentException`)
+- Global error handling (`@RestControllerAdvice`, `@ExceptionHandler`)
+- Returning consistent status codes (`400`, `401`, `404`, `409`)
+
+What You Need
+-------------
+
+- Backend running from `Day-01-Spring-REST/`
+
+Tech Stack
+----------
+
 - Spring Boot Starter Validation (`jakarta.validation`)
 - Spring Web (`@RestControllerAdvice`, `ResponseEntity`)
 
-## Folder Structure
+Folder Layout
+-------------
+
 ```text
 Day-04-Exception-Handling/
 ├── src/
-│   └── SOURCE_INDEX.md   # Points to canonical files in Day-01-Spring-REST/src/backend/student-management
+│   └── SOURCE_INDEX.md
 ├── screenshots/
 └── README.md
 ```
 
-## Implementation Explanation
-`StudentRequest.java` declares validation constraints on every field. When `@Valid` fails in `StudentController`, Spring throws `MethodArgumentNotValidException`. `StudentService` also throws `DuplicateStudentException` when an email already exists and `StudentNotFoundException` when an ID is missing. `GlobalExceptionHandler` catches all of these centrally and returns structured JSON with `timestamp`, `status`, `error`, `message`, and field-level `errors`.
+`SOURCE_INDEX.md` points directly to the files inside `Day-01-Spring-REST/`.
 
-## Important Code Explanation
+How It Works
+------------
+
+`StudentRequest.java` defines rules on every field (required name/department/email, max lengths, valid email format, and marks between 0 and 100). When `@Valid` fails in `StudentController`, Spring throws `MethodArgumentNotValidException`. `StudentService` also throws `DuplicateStudentException` for duplicate emails, `StudentNotFoundException` for missing IDs, and `IllegalArgumentException` for invalid page parameters.
+
+`GlobalExceptionHandler` catches these exceptions (plus malformed JSON, invalid path parameter types, missing query params, and unknown routes) and returns a JSON payload with `timestamp`, `status`, `error`, `message`, and field-level `errors`.
+
+Code Snippet
+------------
+
 ```java
 @RestControllerAdvice
 public class GlobalExceptionHandler {
@@ -43,34 +62,40 @@ public class GlobalExceptionHandler {
     }
 }
 ```
-- `@RestControllerAdvice`: Intercepts exceptions across all controllers in one place instead of duplicating `try/catch` blocks.
 
-## Execution Steps
+`@RestControllerAdvice` lets us handle errors from every controller in one place instead of writing `try/catch` inside each endpoint.
+
+How to Run
+----------
+
 ```powershell
-cd Day-01-Spring-REST\src\backend\student-management
+cd Day-01-Spring-REST
 .\mvnw.cmd spring-boot:run
 ```
-Test error cases in Postman:
-1. Send `POST /api/students` with empty name, invalid email, and `marks: 150` → returns `400 Bad Request`.
-2. Send `POST /api/students` twice with the same email → returns `409 Conflict`.
-3. Send `GET /api/students/999` → returns `404 Not Found`.
 
-## Expected Output
-Structured JSON error payload containing `timestamp`, `status`, `error`, `message`, and `errors` map for invalid fields.
+Log in via `POST /api/auth/login`, then test these cases with `Authorization: Bearer <token>`:
+1. Send `POST /api/students` with an empty name, bad email, and `marks: 150` -> `400 Bad Request`.
+2. Send `POST /api/students` twice with the same email -> `409 Conflict`.
+3. Send `GET /api/students/999` -> `404 Not Found`.
+4. Send `GET /api/students/abc` -> `400 Bad Request`.
 
-## Screenshots
-*(No screenshots captured yet for Day 04. Capture the following manually into `Day-04-Exception-Handling/screenshots/`:)*
-- `01-validation-annotations-code.png` — `StudentRequest.java` annotations
-- `02-global-exception-handler-code.png` — `GlobalExceptionHandler.java`
-- `03-validation-400-response.png` — Postman `400 Bad Request` response
-- `04-duplicate-email-409-response.png` — Postman `409 Conflict` response
-- `05-not-found-404-response.png` — Postman `404 Not Found` response
+Expected Output
+---------------
 
-## What I Learned
-- The difference between `@NotNull`, `@NotEmpty`, and `@NotBlank`.
-- How `@RestControllerAdvice` guarantees uniform error responses across an entire API.
+Structured JSON error body with `timestamp`, `status`, `error`, `message`, and `errors` (for validation failures).
 
-## GitHub Submission Details
-- **Repository:** `https://github.com/ShaikMohammedSameer3903/wtn_fullstack-practice_klu`
-- **Branch:** `main`
-- **Suggested Commit:** `Day 04: Complete Exception Handling practical with screenshots`
+Screenshots
+-----------
+
+Save screenshots manually in `Day-04-Exception-Handling/screenshots/`:
+- `01-validation-annotations-code.png` (`StudentRequest.java`)
+- `02-global-exception-handler-code.png` (`GlobalExceptionHandler.java`)
+- `03-validation-400-response.png` (Postman `400 Bad Request`)
+- `04-duplicate-email-409-response.png` (Postman `409 Conflict`)
+- `05-not-found-404-response.png` (Postman `404 Not Found`)
+
+Notes From Today
+----------------
+
+- `@NotNull` only rejects `null`, `@NotEmpty` rejects `null` and `""`, and `@NotBlank` rejects whitespace too.
+- A global exception handler keeps error responses predictable for the React frontend.

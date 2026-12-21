@@ -1,62 +1,91 @@
-# Day 01 — Spring REST API Fundamentals
+Day 01 - Spring REST API Fundamentals
+=====================================
 
-## Objective
-Build and run the canonical Spring Boot RESTful backend for the **Student Management System**, exposing CRUD, authentication, search, department filter, marks filter, and Swagger OpenAPI endpoints on port `8082`.
+Goal
+----
 
-## Concepts Covered
-- RESTful architecture and HTTP methods (`GET`, `POST`, `PUT`, `DELETE`)
-- Layered Spring Boot structure (`Controller` → `Service` → `Repository` → `Entity`)
-- DTO pattern (`StudentRequest`, `StudentResponse`, `LoginRequest`, `LoginResponse`)
-- Cross-Origin Resource Sharing (`CorsConfig`) for React integration
-- Environment-based configuration via `.env` (no hardcoded secrets)
+Build the Spring Boot REST backend for the Student Management System on port 8082. It handles student CRUD, search, department filtering, marks filtering, dashboard stats (`GET /api/students/stats`), JWT login, and Swagger UI.
 
-## Prerequisites
-- Java 21 LTS (`java -version`)
-- MySQL 8/9 running on `localhost:3306` with `studentdb` created
-- Postman or Swagger UI for API testing
+Topics Practiced
+----------------
 
-## Technologies Used
-- Java 21
-- Spring Boot 3.4.3 (`spring-boot-starter-web`, `spring-boot-starter-data-jpa`, `spring-boot-starter-validation`)
-- Springdoc OpenAPI / Swagger UI (`2.8.4`)
-- Maven Wrapper (`mvnw.cmd`)
-- MySQL Connector/J
+- REST controllers and HTTP status codes (`GET`, `POST`, `PUT`, `DELETE`)
+- Layered structure (`Controller -> Service -> Repository -> Entity`)
+- DTOs (`StudentRequest`, `StudentResponse`, `StudentStatsResponse`, `LoginRequest`, `LoginResponse`)
+- Stateless Spring Security with JWT (`Authorization: Bearer <token>`) on `/api/students/**`
+- CORS setup (`CorsConfig`) so the React app on port 5173 can talk to port 8082
+- Reading config and secrets from `.env` instead of hardcoding them
 
-## Folder Structure
+What You Need
+-------------
+
+- Java 21 (`java -version`)
+- MySQL 8 or 9 running on `localhost:3306` with `studentdb` created
+- Postman or Swagger UI for testing
+
+Tech Stack
+----------
+
+- Java 21 and Spring Boot 3.4.3 (`web`, `data-jpa`, `validation`, `security`)
+- JJWT 0.12.6 for signing and verifying JWT tokens
+- Springdoc OpenAPI / Swagger UI 2.8.4
+- Maven Wrapper (`mvnw.cmd`) and MySQL Connector/J
+
+Folder Layout
+-------------
+
 ```text
 Day-01-Spring-REST/
+├── .env.example
+├── mvnw
+├── mvnw.cmd
+├── pom.xml
 ├── src/
-│   └── backend/
-│       └── student-management/
-│           ├── .env.example
-│           ├── mvnw.cmd
-│           ├── pom.xml
-│           └── src/
-│               ├── main/java/com/wipro/studentmanagement/
-│               │   ├── StudentManagementApplication.java
-│               │   ├── config/CorsConfig.java
-│               │   ├── controller/
-│               │   │   ├── AuthController.java
-│               │   │   └── StudentController.java
-│               │   ├── dto/
-│               │   ├── entity/Student.java
-│               │   ├── exception/
-│               │   ├── mapper/StudentMapper.java
-│               │   ├── repository/StudentRepository.java
-│               │   └── service/StudentService.java
-│               └── main/resources/
-│                   ├── application.properties
-│                   └── application-example.properties
+│   ├── main/
+│   │   ├── java/com/wipro/studentmanagement/
+│   │   │   ├── StudentManagementApplication.java
+│   │   │   ├── config/
+│   │   │   │   ├── CorsConfig.java
+│   │   │   │   └── SecurityConfig.java
+│   │   │   ├── controller/
+│   │   │   │   ├── AuthController.java
+│   │   │   │   └── StudentController.java
+│   │   │   ├── dto/
+│   │   │   ├── entity/Student.java
+│   │   │   ├── exception/
+│   │   │   ├── mapper/StudentMapper.java
+│   │   │   ├── repository/StudentRepository.java
+│   │   │   ├── security/
+│   │   │   │   ├── JwtAuthenticationFilter.java
+│   │   │   │   └── JwtService.java
+│   │   │   └── service/StudentService.java
+│   │   └── resources/
+│   │       ├── application.properties
+│   │       └── application-example.properties
+│   └── test/
+│       ├── java/com/wipro/studentmanagement/
+│       │   ├── controller/AuthControllerTest.java
+│       │   ├── controller/StudentControllerTest.java
+│       │   └── service/StudentServiceTest.java
+│       └── resources/application.properties
 ├── screenshots/
 │   ├── 02-spring-boot-swagger-ui.png
 │   └── 04-api-students-json.png
 └── README.md
 ```
 
-## Implementation Explanation
-`StudentManagementApplication.java` boots the embedded Tomcat server on port `8082` (configured in `.env` and `application.properties`). `StudentController` handles all `/api/students` endpoints and returns proper HTTP status codes (`200 OK`, `201 Created`, `204 No Content`, `400 Bad Request`, `404 Not Found`, `409 Conflict`). `AuthController` provides `/api/auth/login` reading admin credentials from `.env`. `CorsConfig` permits requests from the React frontend (`http://localhost:5173`).
+How It Works
+------------
 
-## Important Code Explanation
+`StudentManagementApplication` starts Tomcat on port 8082 and registers the `bearerAuth` OpenAPI scheme for Swagger. `AuthController` exposes `POST /api/auth/login`, checks the admin credentials from `.env`, and returns a signed JWT from `JwtService`.
+
+`SecurityConfig` keeps sessions stateless and checks every request to `/api/students/**` using `JwtAuthenticationFilter`. Without a valid Bearer token, the server returns `401 Unauthorized` JSON. Login and Swagger routes stay open, and `CorsConfig` allows requests from `http://localhost:5173`.
+
+`StudentController` exposes all `/api/students` routes, including `GET /api/students/stats`, which returns `{ totalStudents, averageMarks, departmentCounts }`.
+
+Code Snippet
+------------
+
 ```java
 @RestController
 @RequestMapping("/api/students")
@@ -68,44 +97,54 @@ public class StudentController {
     }
 }
 ```
-- `@RestController`: Marks the class as a REST controller returning JSON responses.
-- `@RequestMapping("/api/students")`: Base URL path for all student endpoints.
-- `@Valid @RequestBody`: Deserializes incoming JSON into `StudentRequest` and enforces Bean Validation rules before executing the method.
 
-## Execution Steps
+- `@RestController` tells Spring to serialize return values directly as JSON.
+- `@RequestMapping("/api/students")` sets the base path for the controller.
+- `@Valid @RequestBody` maps the JSON body into `StudentRequest` and runs validation rules before the method executes.
+
+How to Run
+----------
+
+First copy `.env.example` to `.env` inside `Day-01-Spring-REST/` and set `DB_PASSWORD`, `ADMIN_PASSWORD`, and `JWT_SECRET`.
+
 ```powershell
-cd Day-01-Spring-REST\src\backend\student-management
-# Create .env from .env.example and set DB_PASSWORD=shaik
+cd Day-01-Spring-REST
 .\mvnw.cmd spring-boot:run
 ```
-- REST API Base URL: `http://localhost:8082/api/students`
+
+Useful URLs:
+- Students API: `http://localhost:8082/api/students` (requires `Authorization: Bearer <token>`)
+- Stats API: `http://localhost:8082/api/students/stats` (requires `Authorization: Bearer <token>`)
+- Login API: `POST http://localhost:8082/api/auth/login`
 - Swagger UI: `http://localhost:8082/swagger-ui/index.html`
 
-## Expected Output
-- Tomcat starts cleanly on port `8082` and connects to MySQL `studentdb`.
-- `GET http://localhost:8082/api/students` returns paginated student records in JSON.
-- Swagger UI lists both `Authentication` and `Students` endpoints.
+What Happens When It Runs
+-------------------------
 
-## Screenshots
+- Tomcat starts on port 8082 and connects to MySQL `studentdb`.
+- Calling `GET /api/students` without a token returns `401 Unauthorized`.
+- Calling `POST /api/auth/login` with valid credentials returns a JWT `token`.
+- Passing `Authorization: Bearer <token>` on `/api/students` and `/api/students/stats` returns `200 OK` JSON.
+- In Swagger UI, click Authorize and paste the JWT token to test protected endpoints.
+
+Screenshots
+-----------
 
 ![Swagger UI Running](screenshots/02-spring-boot-swagger-ui.png)
 
 ![GET /api/students JSON Output](screenshots/04-api-students-json.png)
 
-### Remaining Screenshots to Capture Manually
-- `01-project-structure.png` — IDE/Explorer view of `Day-01-Spring-REST/src/backend/student-management`
-- `03-rest-controller-code.png` — `StudentController.java` in editor
-- `05-postman-post-request.png` — Postman `POST /api/students` returning `201 Created`
-- `06-postman-put-request.png` — Postman `PUT /api/students/{id}` returning `200 OK`
-- `07-postman-delete-request.png` — Postman `DELETE /api/students/{id}` returning `204 No Content`
-- `08-mysql-database-output.png` — MySQL Workbench query output
+Screenshots still to take manually into `Day-01-Spring-REST/screenshots/`:
+- `01-project-structure.png` (Explorer view of `Day-01-Spring-REST`)
+- `03-rest-controller-code.png` (`StudentController.java`)
+- `05-postman-post-request.png` (`POST /api/students` returning `201`)
+- `06-postman-put-request.png` (`PUT /api/students/{id}` returning `200`)
+- `07-postman-delete-request.png` (`DELETE /api/students/{id}` returning `204`)
+- `08-mysql-database-output.png` (MySQL Workbench table output)
 
-## What I Learned
-- How Spring Boot structures REST APIs with Controllers, Services, Repositories, and DTOs.
-- How HTTP status codes communicate success and failure cleanly to frontend clients.
-- Why `.env` keeps database passwords and port numbers configurable without touching code.
+Notes From Today
+----------------
 
-## GitHub Submission Details
-- **Repository:** `https://github.com/ShaikMohammedSameer3903/wtn_fullstack-practice_klu`
-- **Branch:** `main`
-- **Suggested Commit:** `Day 01: Complete Spring REST practical with screenshots`
+- Splitting Controller, Service, Repository, and DTOs keeps HTTP logic separate from database logic.
+- Keeping passwords and JWT keys in `.env` stops secrets from getting committed to Git.
+- Returning exact HTTP codes (`201`, `204`, `400`, `401`, `404`, `409`) makes frontend error handling much easier.
