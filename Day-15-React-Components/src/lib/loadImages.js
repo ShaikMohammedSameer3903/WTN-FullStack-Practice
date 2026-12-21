@@ -1,5 +1,19 @@
-export async function loadImageWithProgress(url, onBytes, signal) {
-  const res = await fetch(url, { mode: 'cors', signal });
+export async function loadImageWithProgress(url, onBytes, signal, timeoutMs = 4000) {
+  const timeoutController = new AbortController();
+  const timeoutId = setTimeout(() => timeoutController.abort(), timeoutMs);
+  const onParentAbort = () => timeoutController.abort();
+  if (signal) {
+    if (signal.aborted) timeoutController.abort();
+    else signal.addEventListener('abort', onParentAbort, { once: true });
+  }
+
+  let res;
+  try {
+    res = await fetch(url, { mode: 'cors', signal: timeoutController.signal });
+  } finally {
+    clearTimeout(timeoutId);
+    if (signal) signal.removeEventListener('abort', onParentAbort);
+  }
   if (!res.ok) {
     throw new Error(`Failed to fetch ${url}: ${res.status}`);
   }

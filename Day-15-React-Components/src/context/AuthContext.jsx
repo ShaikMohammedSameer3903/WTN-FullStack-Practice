@@ -31,10 +31,11 @@ export function AuthProvider({ children }) {
   }, []);
 
   const login = async (username, password) => {
-    const response = await axios.post(`${appConfig.authApiUrl}/login`, {
-      username,
-      password,
-    });
+    const response = await axios.post(
+      `${appConfig.authApiUrl}/login`,
+      { username, password },
+      { timeout: 10000 }
+    );
     const session = response.data;
     localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(session));
     setUser(session);

@@ -19,6 +19,7 @@ export default function StudentTable({ students, onDelete }) {
             <th>Department</th>
             <th>Email</th>
             <th>Marks</th>
+            <th>Total CGPA</th>
             <th>Actions</th>
           </tr>
         </thead>
@@ -35,7 +36,18 @@ export default function StudentTable({ students, onDelete }) {
                 <span className="badge-marks">{student.marks}%</span>
               </td>
               <td>
+                <span className="badge-marks">
+                  {Number(student.totalCgpa ?? (student.marks || 0) / 10).toFixed(2)}
+                </span>
+              </td>
+              <td>
                 <div style={{ display: 'flex', gap: '8px' }}>
+                  <Link
+                    to={`/cgpa/${student.studentId}`}
+                    className="btn btn-secondary btn-sm"
+                  >
+                    8-Sem CGPA
+                  </Link>
                   <Link
                     to={`/edit/${student.studentId}`}
                     className="btn btn-secondary btn-sm"

@@ -75,6 +75,43 @@ class StudentControllerTest {
     }
 
     @Test
+    void createStudent_WithEightSemesters_Returns201WithTotalCgpa() throws Exception {
+        StudentRequest request = new StudentRequest("Aarav Sharma", "CSE", "aarav@wipro.edu", 90);
+        request.setSemesterMarks(List.of(80, 85, 88, 90, 92, 91, 94, 96));
+        request.setSemesterSgpas(List.of(8.0, 8.5, 8.8, 9.0, 9.2, 9.1, 9.4, 9.6));
+        request.setTotalCgpa(8.95);
+
+        StudentResponse response = new StudentResponse(
+                1L, "Aarav Sharma", "CSE", "aarav@wipro.edu", 90,
+                request.getSemesterMarks(), request.getSemesterSgpas(), 8.95
+        );
+
+        when(studentService.createStudent(any(StudentRequest.class))).thenReturn(response);
+
+        mockMvc.perform(post("/api/students")
+                        .header(HttpHeaders.AUTHORIZATION, bearerToken)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(request)))
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.totalCgpa").value(8.95))
+                .andExpect(jsonPath("$.semesterMarks.length()").value(8))
+                .andExpect(jsonPath("$.semesterSgpas.length()").value(8));
+    }
+
+    @Test
+    void createStudent_ExceedsEightSemesters_Returns400() throws Exception {
+        StudentRequest invalid = new StudentRequest("Aarav Sharma", "CSE", "aarav@wipro.edu", 90);
+        invalid.setSemesterMarks(List.of(80, 81, 82, 83, 84, 85, 86, 87, 88));
+
+        mockMvc.perform(post("/api/students")
+                        .header(HttpHeaders.AUTHORIZATION, bearerToken)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(invalid)))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.errors.semesterMarks").exists());
+    }
+
+    @Test
     void createStudent_InvalidData_Returns400() throws Exception {
         StudentRequest invalid = new StudentRequest("", "", "bad-email", 150);
 

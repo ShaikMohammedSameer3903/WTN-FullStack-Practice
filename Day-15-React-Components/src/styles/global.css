@@ -538,3 +538,150 @@ tbody tr:last-child td {
     padding: 18px 16px;
   }
 }
+
+/* ---------------- 8-Semester Marks & CGPA Panel ---------------- */
+.cgpa-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.semester-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.semester-summary-bar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.semester-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.semester-stat-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: rgba(255, 255, 255, 0.68);
+}
+
+.semester-stat-value {
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--lime);
+  font-variant-numeric: tabular-nums;
+}
+
+.semester-standing {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--white);
+}
+
+.semester-actions-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.semester-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px;
+}
+
+.semester-cell {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 16px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.semester-cell-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.semester-badge {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--white);
+}
+
+.semester-sgpa-chip {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 99px;
+  background: rgba(208, 242, 75, 0.18);
+  color: var(--lime);
+  border: 1px solid rgba(208, 242, 75, 0.4);
+  font-variant-numeric: tabular-nums;
+}
+
+.semester-inputs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.semester-inputs label {
+  display: block;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.72);
+  margin-bottom: 4px;
+}
+
+.semester-inputs input {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--white);
+  font-size: 13px;
+  outline: none;
+}
+
+.semester-inputs input:focus {
+  border-color: var(--lime);
+}
+
+.semester-readonly {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.semester-bar-track {
+  height: 5px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+}
+
+.semester-bar-fill {
+  height: 100%;
+  border-radius: 99px;
+  background: var(--lime);
+  transition: width 200ms var(--ease-out);
+}

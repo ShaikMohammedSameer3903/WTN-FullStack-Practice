@@ -157,4 +157,18 @@ class StudentServiceTest {
         assertThrows(StudentNotFoundException.class, () -> studentService.deleteStudent(99L));
         verify(studentRepository, never()).deleteById(any());
     }
+
+    @Test
+    void studentMapper_EightSemesters_ComputesSgpasAndTotalCgpa() {
+        StudentMapper realMapper = new StudentMapper();
+        StudentRequest eightSemRequest = new StudentRequest("Aarav Sharma", "CSE", "aarav@wipro.edu", 90);
+        eightSemRequest.setSemesterMarks(List.of(80, 85, 88, 90, 92, 91, 94, 96));
+
+        Student entity = realMapper.toEntity(eightSemRequest);
+        StudentResponse mapped = realMapper.toResponse(entity);
+
+        assertEquals(8, mapped.getSemesterMarks().size());
+        assertEquals(8, mapped.getSemesterSgpas().size());
+        assertEquals(8.95, mapped.getTotalCgpa());
+    }
 }

@@ -43,8 +43,8 @@ Day-05-Spring-Testing/
 How It Works
 ------------
 
-- `StudentServiceTest.java` (11 unit tests) uses `@ExtendWith(MockitoExtension.class)` with mocked `StudentRepository` and `StudentMapper` to test student creation, duplicate email errors, pagination and sort field bounds, stats calculation, lookup by ID, updates, and deletion.
-- `StudentControllerTest.java` (14 slice tests) uses `@WebMvcTest(StudentController.class)` and `MockMvc` with `SecurityConfig` and `JwtService` imported to verify `401` when no token is sent, `201`, `400` validation, sort field, and malformed JSON errors, `200` list and `/stats`, `404`, and `204`.
+- `StudentServiceTest.java` (12 unit tests) uses `@ExtendWith(MockitoExtension.class)` with mocked `StudentRepository` and `StudentMapper` to test student creation, duplicate email errors, pagination and sort field bounds, stats calculation, lookup by ID, updates, deletion, and 8-semester CGPA calculation.
+- `StudentControllerTest.java` (16 slice tests) uses `@WebMvcTest(StudentController.class)` and `MockMvc` with `SecurityConfig` and `JwtService` imported to verify `401` when no token is sent, `201`, `400` validation (including max 8 semesters), sort field, and malformed JSON errors, `200` list and `/stats`, `404`, and `204`.
 - `AuthControllerTest.java` (3 slice tests) checks `POST /api/auth/login` returning a JWT on valid credentials, `401` on invalid credentials, and `400` on blank fields.
 
 Code Snippet
@@ -76,9 +76,9 @@ Expected Output
 
 ```text
 Tests run: 3, Failures: 0, Errors: 0, Skipped: 0 -- AuthControllerTest
-Tests run: 14, Failures: 0, Errors: 0, Skipped: 0 -- StudentControllerTest
-Tests run: 11, Failures: 0, Errors: 0, Skipped: 0 -- StudentServiceTest
-Tests run: 28, Failures: 0, Errors: 0, Skipped: 0
+Tests run: 16, Failures: 0, Errors: 0, Skipped: 0 -- StudentControllerTest
+Tests run: 12, Failures: 0, Errors: 0, Skipped: 0 -- StudentServiceTest
+Tests run: 31, Failures: 0, Errors: 0, Skipped: 0
 BUILD SUCCESS
 ```
 

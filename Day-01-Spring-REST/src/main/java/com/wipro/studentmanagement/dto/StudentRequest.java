@@ -1,12 +1,16 @@
 package com.wipro.studentmanagement.dto;
 
 import io.swagger.v3.oas.annotations.media.Schema;
+import jakarta.validation.constraints.DecimalMax;
+import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
+
+import java.util.List;
 
 @Schema(description = "Request payload for creating or updating a student")
 public class StudentRequest {
@@ -32,6 +36,19 @@ public class StudentRequest {
     @Min(value = 0, message = "Marks must be at least 0")
     @Max(value = 100, message = "Marks cannot exceed 100")
     private Integer marks;
+
+    @Schema(description = "Marks for up to 8 semesters (0 to 100)", example = "[85, 88, 90, 87, 91, 89, 92, 94]")
+    @Size(max = 8, message = "At most 8 semesters are supported")
+    private List<@NotNull(message = "Semester marks cannot be null") @Min(value = 0, message = "Semester marks must be at least 0") @Max(value = 100, message = "Semester marks cannot exceed 100") Integer> semesterMarks;
+
+    @Schema(description = "SGPA for up to 8 semesters (0.0 to 10.0)", example = "[8.5, 8.8, 9.0, 8.7, 9.1, 8.9, 9.2, 9.4]")
+    @Size(max = 8, message = "At most 8 semesters are supported")
+    private List<@NotNull(message = "Semester SGPA cannot be null") @DecimalMin(value = "0.0", message = "Semester SGPA must be at least 0.0") @DecimalMax(value = "10.0", message = "Semester SGPA cannot exceed 10.0") Double> semesterSgpas;
+
+    @Schema(description = "Optional overall CGPA (0.0 to 10.0); auto-computed when omitted", example = "8.95")
+    @DecimalMin(value = "0.0", message = "Total CGPA must be at least 0.0")
+    @DecimalMax(value = "10.0", message = "Total CGPA cannot exceed 10.0")
+    private Double totalCgpa;
 
     public StudentRequest() {
     }
@@ -73,5 +90,29 @@ public class StudentRequest {
 
     public void setMarks(Integer marks) {
         this.marks = marks;
+    }
+
+    public List<Integer> getSemesterMarks() {
+        return semesterMarks;
+    }
+
+    public void setSemesterMarks(List<Integer> semesterMarks) {
+        this.semesterMarks = semesterMarks;
+    }
+
+    public List<Double> getSemesterSgpas() {
+        return semesterSgpas;
+    }
+
+    public void setSemesterSgpas(List<Double> semesterSgpas) {
+        this.semesterSgpas = semesterSgpas;
+    }
+
+    public Double getTotalCgpa() {
+        return totalCgpa;
+    }
+
+    public void setTotalCgpa(Double totalCgpa) {
+        this.totalCgpa = totalCgpa;
     }
 }

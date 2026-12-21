@@ -11,6 +11,7 @@ import Dashboard from './pages/Dashboard';
 import Students from './pages/Students';
 import AddStudent from './pages/AddStudent';
 import EditStudent from './pages/EditStudent';
+import SemesterCgpa from './pages/SemesterCgpa';
 
 function DashboardLayout() {
   return (
@@ -22,6 +23,8 @@ function DashboardLayout() {
           <Routes>
             <Route path="/" element={<Dashboard />} />
             <Route path="/students" element={<Students />} />
+            <Route path="/cgpa" element={<SemesterCgpa />} />
+            <Route path="/cgpa/:id" element={<SemesterCgpa />} />
             <Route path="/add" element={<AddStudent />} />
             <Route path="/edit/:id" element={<EditStudent />} />
             <Route path="*" element={<Navigate to="/" replace />} />

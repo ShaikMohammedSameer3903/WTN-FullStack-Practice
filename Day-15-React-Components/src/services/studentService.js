@@ -6,6 +6,7 @@ export const AUTH_UNAUTHORIZED_EVENT = 'wtn:unauthorized';
 
 const api = axios.create({
   baseURL: appConfig.apiBaseUrl,
+  timeout: 10000,
   headers: {
     'Content-Type': 'application/json',
   },

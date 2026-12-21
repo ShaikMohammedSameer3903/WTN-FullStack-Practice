@@ -14,6 +14,9 @@ export default function Sidebar() {
       <NavLink to="/students" className="sidebar-link">
         Students
       </NavLink>
+      <NavLink to="/cgpa" className="sidebar-link">
+        Marks &amp; CGPA
+      </NavLink>
       <NavLink to="/add" className="sidebar-link">
         Add Student
       </NavLink>

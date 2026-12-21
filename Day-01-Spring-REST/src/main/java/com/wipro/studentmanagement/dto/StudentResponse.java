@@ -2,6 +2,9 @@ package com.wipro.studentmanagement.dto;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 
+import java.util.ArrayList;
+import java.util.List;
+
 @Schema(description = "Response payload representing a student record")
 public class StudentResponse {
 
@@ -20,6 +23,15 @@ public class StudentResponse {
     @Schema(description = "Marks obtained (0-100)", example = "88")
     private Integer marks;
 
+    @Schema(description = "Marks across up to 8 semesters", example = "[85, 88, 90, 87, 91, 89, 92, 94]")
+    private List<Integer> semesterMarks = new ArrayList<>();
+
+    @Schema(description = "SGPA across up to 8 semesters", example = "[8.5, 8.8, 9.0, 8.7, 9.1, 8.9, 9.2, 9.4]")
+    private List<Double> semesterSgpas = new ArrayList<>();
+
+    @Schema(description = "Total CGPA across semesters (0.0-10.0)", example = "8.95")
+    private Double totalCgpa;
+
     public StudentResponse() {
     }
 
@@ -29,6 +41,26 @@ public class StudentResponse {
         this.department = department;
         this.email = email;
         this.marks = marks;
+        this.totalCgpa = marks != null ? Math.round((marks / 10.0) * 100.0) / 100.0 : null;
+    }
+
+    public StudentResponse(
+            Long studentId,
+            String studentName,
+            String department,
+            String email,
+            Integer marks,
+            List<Integer> semesterMarks,
+            List<Double> semesterSgpas,
+            Double totalCgpa) {
+        this.studentId = studentId;
+        this.studentName = studentName;
+        this.department = department;
+        this.email = email;
+        this.marks = marks;
+        this.semesterMarks = semesterMarks != null ? new ArrayList<>(semesterMarks) : new ArrayList<>();
+        this.semesterSgpas = semesterSgpas != null ? new ArrayList<>(semesterSgpas) : new ArrayList<>();
+        this.totalCgpa = totalCgpa;
     }
 
     public Long getStudentId() {
@@ -69,5 +101,29 @@ public class StudentResponse {
 
     public void setMarks(Integer marks) {
         this.marks = marks;
+    }
+
+    public List<Integer> getSemesterMarks() {
+        return semesterMarks;
+    }
+
+    public void setSemesterMarks(List<Integer> semesterMarks) {
+        this.semesterMarks = semesterMarks != null ? new ArrayList<>(semesterMarks) : new ArrayList<>();
+    }
+
+    public List<Double> getSemesterSgpas() {
+        return semesterSgpas;
+    }
+
+    public void setSemesterSgpas(List<Double> semesterSgpas) {
+        this.semesterSgpas = semesterSgpas != null ? new ArrayList<>(semesterSgpas) : new ArrayList<>();
+    }
+
+    public Double getTotalCgpa() {
+        return totalCgpa;
+    }
+
+    public void setTotalCgpa(Double totalCgpa) {
+        this.totalCgpa = totalCgpa;
     }
 }

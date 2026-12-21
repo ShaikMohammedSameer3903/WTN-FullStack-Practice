@@ -15,7 +15,7 @@ cd Day-01-Spring-REST
 .\mvnw.cmd test
 ```
 
-All 28 tests (`AuthControllerTest`: 3, `StudentControllerTest`: 14, `StudentServiceTest`: 11) run against H2 and test config in `Day-01-Spring-REST/src/test/resources/application.properties`.
+All 31 tests (`AuthControllerTest`: 3, `StudentControllerTest`: 16, `StudentServiceTest`: 12) run against H2 and test config in `Day-01-Spring-REST/src/test/resources/application.properties`.
 
 Manual Testing with Swagger UI and Postman
 ------------------------------------------
