@@ -85,9 +85,38 @@ if (-not (Test-TcpPort -Port 5173)) {
 }
 
 Write-Host ""
-Write-Host "All Capstone windows launched!" -ForegroundColor Green
-Write-Host "Wait ~25 seconds for all services to register, then verify:" -ForegroundColor Cyan
-Write-Host "  Eureka   : http://localhost:8761"
-Write-Host "  Gateway  : http://localhost:8090"
-Write-Host "  Frontend : http://localhost:5173"
+Write-Host "Waiting for backend services & frontend ports to come online..." -ForegroundColor Cyan
+
+$targets = @(
+    @{ Name = 'Student Service'; Port = 8081 },
+    @{ Name = 'Course Service';  Port = 8082 },
+    @{ Name = 'Marks Service';   Port = 8083 },
+    @{ Name = 'API Gateway';     Port = 8090 },
+    @{ Name = 'React Frontend';  Port = 5173 }
+)
+
+$pending = [System.Collections.Generic.List[hashtable]]::new($targets)
+$deadline = (Get-Date).AddSeconds(90)
+while ($pending.Count -gt 0 -and (Get-Date) -lt $deadline) {
+    for ($i = $pending.Count - 1; $i -ge 0; $i--) {
+        $svc = $pending[$i]
+        if (Test-TcpPort -Port $svc.Port) {
+            Write-Host "  [OK] $($svc.Name) listening on :$($svc.Port)" -ForegroundColor Green
+            $pending.RemoveAt($i)
+        }
+    }
+    if ($pending.Count -gt 0) { Start-Sleep -Seconds 2 }
+}
+
+if ($pending.Count -gt 0) {
+    foreach ($svc in $pending) {
+        Write-Host "  [NOT UP] $($svc.Name) (:$($svc.Port)) did not start yet - check its PowerShell window for errors!" -ForegroundColor Red
+    }
+} else {
+    Write-Host "Waiting 8s for Eureka registration sync..." -ForegroundColor Cyan
+    Start-Sleep -Seconds 8
+    Write-Host ""
+    Write-Host "All Capstone services are UP! Open http://localhost:5173/login (or check http://localhost:8761)." -ForegroundColor Green
+}
+
 Write-Host "Run .\stop-all.ps1 whenever you want to stop all Capstone ports." -ForegroundColor Gray
