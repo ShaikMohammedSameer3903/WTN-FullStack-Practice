@@ -1,0 +1,93 @@
+$ErrorActionPreference = 'Stop'
+$root = $PSScriptRoot
+
+function Test-TcpPort {
+    param([string]$HostName = '127.0.0.1', [int]$Port, [int]$TimeoutMs = 800)
+    $client = New-Object System.Net.Sockets.TcpClient
+    try {
+        $iar = $client.BeginConnect($HostName, $Port, $null, $null)
+        if (-not $iar.AsyncWaitHandle.WaitOne($TimeoutMs, $false)) { return $false }
+        $client.EndConnect($iar) | Out-Null
+        return $true
+    } catch {
+        return $false
+    } finally {
+        $client.Dispose()
+    }
+}
+
+Write-Host "Checking prerequisites..." -ForegroundColor Cyan
+
+if (-not (Test-TcpPort -Port 3306)) {
+    Write-Host "ERROR: MySQL is not listening on port 3306." -ForegroundColor Red
+    Write-Host "Fix: Press Win+R, type services.msc, start MySQL80/MySQL91, and run database scripts 01..05 in MySQL Workbench." -ForegroundColor Yellow
+    exit 1
+}
+Write-Host "  [OK] MySQL is listening on port 3306." -ForegroundColor Green
+
+if (Test-TcpPort -Port 9092) {
+    Write-Host "  [OK] Kafka is already listening on port 9092." -ForegroundColor Green
+} else {
+    Write-Host "Starting Zookeeper & Kafka via Docker Compose..." -ForegroundColor Cyan
+    docker info *> $null
+    if ($LASTEXITCODE -eq 0) {
+        Push-Location $root
+        docker compose up -d zookeeper kafka
+        Pop-Location
+    } else {
+        Write-Host "  [WARN] Docker Desktop is not running; Kafka (9092) skipped. Services still run without Kafka events." -ForegroundColor Yellow
+    }
+}
+
+function Start-ServiceWindow {
+    param([string]$Title, [string]$WorkDir, [string]$Command)
+    $fullCmd = "`$Host.UI.RawUI.WindowTitle = '$Title'; Set-Location '$WorkDir'; $Command"
+    Start-Process powershell -ArgumentList '-NoExit', '-Command', $fullCmd | Out-Null
+    Write-Host "  Started window: $Title" -ForegroundColor Gray
+}
+
+if (-not (Test-TcpPort -Port 8761)) {
+    Start-ServiceWindow -Title 'Capstone - Eureka Server (8761)' -WorkDir (Join-Path $root 'eureka-server') -Command '.\mvnw.cmd spring-boot:run'
+    Write-Host "Waiting for Eureka Server (port 8761)..." -ForegroundColor Cyan
+    $ready = $false
+    for ($i = 0; $i -lt 45; $i++) {
+        if (Test-TcpPort -Port 8761) { $ready = $true; break }
+        Start-Sleep -Seconds 2
+    }
+    if (-not $ready) {
+        Write-Host "WARN: Eureka did not open port 8761 within 90s; check the Eureka window." -ForegroundColor Yellow
+    } else {
+        Write-Host "  [OK] Eureka Server is up on port 8761." -ForegroundColor Green
+    }
+} else {
+    Write-Host "  [OK] Eureka Server is already running on port 8761." -ForegroundColor Green
+}
+
+if (-not (Test-TcpPort -Port 8081)) {
+    Start-ServiceWindow -Title 'Capstone - Student Service (8081)' -WorkDir (Join-Path $root 'student-service') -Command '.\mvnw.cmd spring-boot:run'
+}
+if (-not (Test-TcpPort -Port 8082)) {
+    Start-ServiceWindow -Title 'Capstone - Course Service (8082)' -WorkDir (Join-Path $root 'course-service') -Command '.\mvnw.cmd spring-boot:run'
+}
+if (-not (Test-TcpPort -Port 8083)) {
+    Start-ServiceWindow -Title 'Capstone - Marks Service (8083)' -WorkDir (Join-Path $root 'marks-service') -Command '.\mvnw.cmd spring-boot:run'
+}
+if (-not (Test-TcpPort -Port 8090)) {
+    Start-ServiceWindow -Title 'Capstone - API Gateway (8090)' -WorkDir (Join-Path $root 'api-gateway') -Command '.\mvnw.cmd spring-boot:run'
+}
+if (-not (Test-TcpPort -Port 5173)) {
+    $envFile = Join-Path $root 'frontend\.env'
+    $envExample = Join-Path $root 'frontend\.env.example'
+    if (-not (Test-Path $envFile) -and (Test-Path $envExample)) {
+        Copy-Item $envExample $envFile
+    }
+    Start-ServiceWindow -Title 'Capstone - React Frontend (5173)' -WorkDir (Join-Path $root 'frontend') -Command 'npm run dev'
+}
+
+Write-Host ""
+Write-Host "All Capstone windows launched!" -ForegroundColor Green
+Write-Host "Wait ~25 seconds for all services to register, then verify:" -ForegroundColor Cyan
+Write-Host "  Eureka   : http://localhost:8761"
+Write-Host "  Gateway  : http://localhost:8090"
+Write-Host "  Frontend : http://localhost:5173"
+Write-Host "Run .\stop-all.ps1 whenever you want to stop all Capstone ports." -ForegroundColor Gray
