@@ -1,0 +1,328 @@
+{
+  "info": {
+    "name": "Capstone Student Management Microservices API",
+    "description": "End-to-end collection via Spring Cloud API Gateway (http://localhost:8090) covering JWT Auth, RBAC (Admin/Faculty/Student), Student/Course/Marks CRUD, Resilience4J Profile, and Kafka Notifications.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "gatewayUrl", "value": "http://localhost:8090" },
+    { "key": "adminToken", "value": "" },
+    { "key": "facultyToken", "value": "" },
+    { "key": "studentToken", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "1. Auth & RBAC Tokens",
+      "item": [
+        {
+          "name": "Login as ADMIN",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Login Admin returns 200 and JWT', () => {",
+                  "  pm.response.to.have.status(200);",
+                  "  const json = pm.response.json();",
+                  "  pm.expect(json.role).to.eql('ROLE_ADMIN');",
+                  "  pm.collectionVariables.set('adminToken', json.token);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"admin\",\n  \"password\": \"Admin@123\"\n}"
+            },
+            "url": "{{gatewayUrl}}/api/auth/login"
+          }
+        },
+        {
+          "name": "Login as FACULTY",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Login Faculty returns 200 and JWT', () => {",
+                  "  pm.response.to.have.status(200);",
+                  "  const json = pm.response.json();",
+                  "  pm.expect(json.role).to.eql('ROLE_FACULTY');",
+                  "  pm.collectionVariables.set('facultyToken', json.token);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"faculty1\",\n  \"password\": \"Faculty@123\"\n}"
+            },
+            "url": "{{gatewayUrl}}/api/auth/login"
+          }
+        },
+        {
+          "name": "Login as STUDENT",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Login Student returns 200 and JWT', () => {",
+                  "  pm.response.to.have.status(200);",
+                  "  const json = pm.response.json();",
+                  "  pm.expect(json.role).to.eql('ROLE_STUDENT');",
+                  "  pm.collectionVariables.set('studentToken', json.token);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"student1\",\n  \"password\": \"Student@123\"\n}"
+            },
+            "url": "{{gatewayUrl}}/api/auth/login"
+          }
+        },
+        {
+          "name": "Register New Student User (Public)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"diya_sharma\",\n  \"password\": \"Student@123\",\n  \"fullName\": \"Diya Sharma\",\n  \"email\": \"diya.sharma@wipro.edu\"\n}"
+            },
+            "url": "{{gatewayUrl}}/api/auth/register"
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. RBAC Negative & Unauthorized Checks",
+      "item": [
+        {
+          "name": "Unauthorized - Missing JWT (Expect 401)",
+          "request": {
+            "method": "GET",
+            "url": "{{gatewayUrl}}/api/students"
+          }
+        },
+        {
+          "name": "Forbidden - STUDENT Creating Student (Expect 403)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{studentToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rollNumber\": \"WTN2026CSE099\",\n  \"studentName\": \"Unauthorized Create\",\n  \"department\": \"CSE\",\n  \"email\": \"unauth@wipro.edu\",\n  \"marks\": 75\n}"
+            },
+            "url": "{{gatewayUrl}}/api/students"
+          }
+        },
+        {
+          "name": "Forbidden - FACULTY Deleting Student (Expect 403)",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{facultyToken}}" }],
+            "url": "{{gatewayUrl}}/api/students/1"
+          }
+        },
+        {
+          "name": "Forbidden - STUDENT Posting Marks (Expect 403)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{studentToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentId\": 1,\n  \"studentName\": \"Aarav Verma\",\n  \"courseId\": 1,\n  \"courseCode\": \"CS301\",\n  \"examType\": \"FINAL\",\n  \"marksObtained\": 99,\n  \"maxMarks\": 100\n}"
+            },
+            "url": "{{gatewayUrl}}/api/marks"
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Student Service via Gateway",
+      "item": [
+        {
+          "name": "Get Paginated Students",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": "{{gatewayUrl}}/api/students?page=0&size=10&sortBy=studentId&sortDir=asc"
+          }
+        },
+        {
+          "name": "Create Student (ADMIN/FACULTY - Triggers Kafka Event)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{adminToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rollNumber\": \"WTN2026CSE015\",\n  \"studentName\": \"Kabir Malhotra\",\n  \"department\": \"CSE\",\n  \"email\": \"kabir.malhotra@wipro.edu\",\n  \"marks\": 91,\n  \"phone\": \"9811223344\"\n}"
+            },
+            "url": "{{gatewayUrl}}/api/students"
+          }
+        },
+        {
+          "name": "Get Student Profile (Feign + Resilience4J Circuit Breaker)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{studentToken}}" }],
+            "url": "{{gatewayUrl}}/api/students/1/profile"
+          }
+        },
+        {
+          "name": "Update Student (FACULTY)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{facultyToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rollNumber\": \"WTN2026CSE001\",\n  \"studentName\": \"Aarav Verma\",\n  \"department\": \"CSE\",\n  \"email\": \"aarav.verma@wipro.edu\",\n  \"marks\": 90,\n  \"phone\": \"9876543210\"\n}"
+            },
+            "url": "{{gatewayUrl}}/api/students/1"
+          }
+        },
+        {
+          "name": "Get Student Stats",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": "{{gatewayUrl}}/api/students/stats"
+          }
+        },
+        {
+          "name": "Delete Student (ADMIN only)",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": "{{gatewayUrl}}/api/students/3"
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Course Service via Gateway",
+      "item": [
+        {
+          "name": "List All Courses",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{studentToken}}" }],
+            "url": "{{gatewayUrl}}/api/courses"
+          }
+        },
+        {
+          "name": "Create Course (ADMIN/FACULTY)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{facultyToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"courseCode\": \"CS405\",\n  \"courseName\": \"Cloud Native Engineering\",\n  \"department\": \"CSE\",\n  \"credits\": 4,\n  \"instructorName\": \"Dr. Ananya Sharma\",\n  \"maxCapacity\": 60,\n  \"description\": \"Containers, Kubernetes, and Spring Cloud\"\n}"
+            },
+            "url": "{{gatewayUrl}}/api/courses"
+          }
+        },
+        {
+          "name": "Update Course (ADMIN/FACULTY)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{adminToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"courseCode\": \"CS301\",\n  \"courseName\": \"Microservices Architecture & Kafka\",\n  \"department\": \"CSE\",\n  \"credits\": 4,\n  \"instructorName\": \"Dr. Ananya Sharma\",\n  \"maxCapacity\": 75,\n  \"description\": \"Updated syllabus\"\n}"
+            },
+            "url": "{{gatewayUrl}}/api/courses/1"
+          }
+        },
+        {
+          "name": "Delete Course (ADMIN only)",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": "{{gatewayUrl}}/api/courses/4"
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Marks & Kafka Notifications via Gateway",
+      "item": [
+        {
+          "name": "Get All Marks",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{studentToken}}" }],
+            "url": "{{gatewayUrl}}/api/marks"
+          }
+        },
+        {
+          "name": "Get Student Marks Summary",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{studentToken}}" }],
+            "url": "{{gatewayUrl}}/api/marks/student/1/summary"
+          }
+        },
+        {
+          "name": "Record Student Marks (FACULTY/ADMIN)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{facultyToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentId\": 1,\n  \"studentName\": \"Aarav Verma\",\n  \"courseId\": 1,\n  \"courseCode\": \"CS301\",\n  \"examType\": \"FINAL\",\n  \"marksObtained\": 92,\n  \"maxMarks\": 100,\n  \"remarks\": \"Strong Resilience4J & Kafka demo\"\n}"
+            },
+            "url": "{{gatewayUrl}}/api/marks"
+          }
+        },
+        {
+          "name": "Get Kafka Onboarding Notifications (ADMIN/FACULTY)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": "{{gatewayUrl}}/api/marks/notifications"
+          }
+        }
+      ]
+    }
+  ]
+}
