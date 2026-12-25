@@ -23,8 +23,12 @@ application-local.properties
 **/.vite/
 **/.angular/
 
-# Documentation
+# Documentation & local helper scripts
 *.md
+start-all.ps1
+stop-all.ps1
+start-backend.ps1
+stop-backend.ps1
 
 # IDE & OS
 .idea/
