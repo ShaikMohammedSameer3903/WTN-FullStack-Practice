@@ -233,4 +233,41 @@ class StudentControllerTest {
                         .header(HttpHeaders.AUTHORIZATION, bearerToken))
                 .andExpect(status().isNoContent());
     }
+
+    @Test
+    void studentsAliasEndpoints_CrudFlow_ReturnsExpectedStatuses() throws Exception {
+        StudentRequest request = new StudentRequest("Aarav Sharma", "CSE", "aarav@wipro.edu", 90);
+        StudentResponse response = new StudentResponse(1L, "Aarav Sharma", "CSE", "aarav@wipro.edu", 90);
+
+        when(studentService.getAllStudents(0, 10, "studentId", "asc"))
+                .thenReturn(new PageImpl<>(List.of(response)));
+        when(studentService.getStudentById(1L)).thenReturn(response);
+        when(studentService.createStudent(any(StudentRequest.class))).thenReturn(response);
+        when(studentService.updateStudent(any(Long.class), any(StudentRequest.class))).thenReturn(response);
+
+        mockMvc.perform(get("/students").header(HttpHeaders.AUTHORIZATION, bearerToken))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.content[0].studentId").value(1));
+
+        mockMvc.perform(get("/students/1").header(HttpHeaders.AUTHORIZATION, bearerToken))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.studentName").value("Aarav Sharma"));
+
+        mockMvc.perform(post("/students")
+                        .header(HttpHeaders.AUTHORIZATION, bearerToken)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(request)))
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.email").value("aarav@wipro.edu"));
+
+        mockMvc.perform(put("/students/1")
+                        .header(HttpHeaders.AUTHORIZATION, bearerToken)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(request)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.marks").value(90));
+
+        mockMvc.perform(delete("/students/1").header(HttpHeaders.AUTHORIZATION, bearerToken))
+                .andExpect(status().isNoContent());
+    }
 }

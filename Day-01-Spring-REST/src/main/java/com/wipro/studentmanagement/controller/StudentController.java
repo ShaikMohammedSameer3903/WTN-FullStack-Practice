@@ -17,7 +17,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/students")
+@RequestMapping({"/api/students", "/students"})
 @Tag(name = "Students", description = "Endpoints for managing student records")
 public class StudentController {
 
