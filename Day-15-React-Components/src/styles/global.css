@@ -685,3 +685,110 @@ tbody tr:last-child td {
   background: var(--lime);
   transition: width 200ms var(--ease-out);
 }
+
+
+/* Day 15 Component Composition & Footer */
+.app-footer {
+  margin-top: auto;
+  padding: 16px 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(15, 36, 48, 0.24);
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.app-footer-note {
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.student-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.student-record-card {
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.student-record-card.selected {
+  border-color: var(--lime);
+  background: rgba(16, 42, 60, 0.56);
+}
+
+.student-record-head,
+.student-record-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.student-record-id {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.68);
+  font-variant-numeric: tabular-nums;
+}
+
+.student-record-name {
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.student-record-email {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.76);
+  word-break: break-word;
+}
+
+.student-record-action {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--lime);
+}
+
+.student-details-panel {
+  margin-top: 8px;
+}
+
+.student-details-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.student-details-name {
+  font-size: 24px;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+
+.student-details-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+}
+
+.student-details-grid dt {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.65);
+  margin-bottom: 4px;
+}
+
+.student-details-grid dd {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--white);
+}

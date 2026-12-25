@@ -1,0 +1,15 @@
+{
+  "name": "day-24-typescript",
+  "version": "1.0.0",
+  "description": "Wipro TalentNext Day 24 - TypeScript Fundamentals, Interfaces, Classes, and Inheritance",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "tsc && node dist/index.js",
+    "typecheck": "tsc --noEmit",
+    "watch": "tsc --watch"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.3"
+  }
+}

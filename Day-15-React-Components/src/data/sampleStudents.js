@@ -1,0 +1,42 @@
+export const SAMPLE_STUDENTS = [
+  {
+    studentId: 101,
+    studentName: 'Aarav Sharma',
+    department: 'CSE',
+    email: 'aarav.sharma@wiprotn.edu',
+    marks: 92,
+    semester: 'Semester 6',
+  },
+  {
+    studentId: 102,
+    studentName: 'Priya Nair',
+    department: 'ECE',
+    email: 'priya.nair@wiprotn.edu',
+    marks: 88,
+    semester: 'Semester 6',
+  },
+  {
+    studentId: 103,
+    studentName: 'Rohan Verma',
+    department: 'IT',
+    email: 'rohan.verma@wiprotn.edu',
+    marks: 81,
+    semester: 'Semester 4',
+  },
+  {
+    studentId: 104,
+    studentName: 'Sneha Kulkarni',
+    department: 'MECH',
+    email: 'sneha.kulkarni@wiprotn.edu',
+    marks: 76,
+    semester: 'Semester 6',
+  },
+  {
+    studentId: 105,
+    studentName: 'Vikram Patel',
+    department: 'EEE',
+    email: 'vikram.patel@wiprotn.edu',
+    marks: 95,
+    semester: 'Semester 8',
+  },
+];

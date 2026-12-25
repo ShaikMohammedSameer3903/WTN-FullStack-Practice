@@ -1,0 +1,91 @@
+.page-shell {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 48px 20px;
+  display: grid;
+  gap: 24px;
+}
+
+.welcome-card,
+.guide-card {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 18px;
+  padding: 28px;
+  backdrop-filter: blur(12px);
+}
+
+.welcome-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 99px;
+  background: #d0f24b;
+  color: #0f172a;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.welcome-card h1 {
+  font-size: 32px;
+  margin-bottom: 8px;
+}
+
+.welcome-subtitle {
+  color: #cbd5e1;
+  margin-bottom: 22px;
+}
+
+.student-info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 14px;
+}
+
+.info-item {
+  background: rgba(15, 23, 42, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 14px;
+}
+
+.info-item dt {
+  font-size: 12px;
+  color: #94a3b8;
+  margin-bottom: 4px;
+}
+
+.info-item dd {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.guide-card h2 {
+  font-size: 20px;
+  margin-bottom: 14px;
+}
+
+.guide-list {
+  list-style: none;
+  display: grid;
+  gap: 10px;
+}
+
+.guide-list li {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.35);
+}
+
+.guide-list code {
+  color: #d0f24b;
+  font-weight: 600;
+}
+
+.guide-list span {
+  font-size: 14px;
+  color: #cbd5e1;
+}

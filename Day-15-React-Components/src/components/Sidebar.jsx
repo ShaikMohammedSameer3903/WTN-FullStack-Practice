@@ -20,6 +20,9 @@ export default function Sidebar() {
       <NavLink to="/add" className="sidebar-link">
         Add Student
       </NavLink>
+      <NavLink to="/components" className="sidebar-link">
+        Component Showcase
+      </NavLink>
     </aside>
   );
 }

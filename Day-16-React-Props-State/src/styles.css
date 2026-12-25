@@ -1,0 +1,43 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: #0f172a;
+  color: #f8fafc;
+  line-height: 1.5;
+}
+.container { max-width: 980px; margin: 0 auto; padding: 32px 20px; display: grid; gap: 20px; }
+.hero { display: grid; gap: 12px; }
+.tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+.tab, button {
+  padding: 9px 16px; border-radius: 10px; border: 1px solid #334155;
+  background: #1e293b; color: #e2e8f0; cursor: pointer; font-weight: 500;
+}
+.tab.active, button.primary { background: #3b82f6; border-color: #60a5fa; color: #fff; }
+.panel, .card {
+  background: #1e293b; border: 1px solid #334155; border-radius: 16px; padding: 22px;
+}
+.muted { color: #94a3b8; font-size: 14px; }
+.pill {
+  display: inline-block; width: fit-content; padding: 3px 10px; border-radius: 99px;
+  background: rgba(59, 130, 246, 0.2); color: #93c5fd; font-size: 12px; font-weight: 600;
+}
+.counter-display { font-size: 48px; font-weight: 700; margin: 16px 0; color: #a3e635; }
+.controls-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin: 14px 0; }
+.field-inline { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+input, select {
+  padding: 9px 12px; border-radius: 8px; border: 1px solid #475569;
+  background: #0f172a; color: #f8fafc; font-size: 14px;
+}
+.form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 16px 0; }
+.field { display: grid; gap: 6px; }
+.field-label { text-transform: capitalize; font-size: 13px; color: #cbd5e1; }
+.summary-strip {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+  background: #0f172a; padding: 14px; border-radius: 12px;
+}
+.summary-strip > div { display: grid; gap: 4px; }
+.cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+.student-card { display: grid; gap: 10px; }
+.card-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.badge-pass { color: #4ade80; font-weight: 700; }
+.badge-fail { color: #f87171; font-weight: 700; }
