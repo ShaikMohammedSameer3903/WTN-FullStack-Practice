@@ -17,7 +17,7 @@
   --glass-fill-strong: rgba(255, 255, 255, 0.15);
   --glass-edge: rgba(255, 255, 255, 0.75);
   --glass-edge-soft: rgba(255, 255, 255, 0.12);
-  --cursor-fill: rgba(255, 255, 255, 0.5);
+  --cursor-fill: rgba(255, 255, 255, 0.24);
 
   /* Type & Spacing */
   --font-serif: 'Instrument Serif', Georgia, serif;
@@ -34,7 +34,7 @@
   --small-size: calc(18 * var(--u));
   --nav-size: calc(14 * var(--u));
   --btn-size: calc(18 * var(--u));
-  --cursor-size: calc(40 * var(--u));
+  --cursor-size: clamp(10px, calc(12 * var(--u)), 14px);
 
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 

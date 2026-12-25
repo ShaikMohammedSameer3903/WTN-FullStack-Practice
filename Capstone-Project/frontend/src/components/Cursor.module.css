@@ -6,7 +6,7 @@
   height: var(--cursor-size);
   border-radius: 50%;
   background: var(--cursor-fill);
-  backdrop-filter: blur(4px);
+  border: 1.5px solid rgba(255, 255, 255, 0.9);
   pointer-events: none;
   z-index: 9999;
   opacity: 0;

@@ -95,7 +95,8 @@ $targets = @(
     @{ Name = 'React Frontend';  Port = 5173 }
 )
 
-$pending = [System.Collections.Generic.List[hashtable]]::new($targets)
+$pending = New-Object System.Collections.ArrayList
+foreach ($t in $targets) { [void]$pending.Add($t) }
 $deadline = (Get-Date).AddSeconds(90)
 while ($pending.Count -gt 0 -and (Get-Date) -lt $deadline) {
     for ($i = $pending.Count - 1; $i -ge 0; $i--) {
