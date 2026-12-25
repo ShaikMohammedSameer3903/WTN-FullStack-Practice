@@ -1,0 +1,27 @@
+<section class="card">
+  <h2>{{ heading }}</h2>
+  <p class="subtitle">Rendered by the standalone <code>StudentComponent</code>.</p>
+
+  <table class="student-table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Department</th>
+        <th>Email</th>
+        <th>Marks</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (student of students; track student.studentId) {
+        <tr>
+          <td>{{ student.studentId }}</td>
+          <td>{{ student.studentName }}</td>
+          <td>{{ student.department }}</td>
+          <td>{{ student.email }}</td>
+          <td>{{ student.marks }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</section>

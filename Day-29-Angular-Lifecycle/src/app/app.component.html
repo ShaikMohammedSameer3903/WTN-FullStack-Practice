@@ -1,0 +1,53 @@
+<main class="container">
+  <header class="page-header">
+    <span class="badge">Day 29 - Angular Lifecycle Hooks</span>
+    <h1>All 8 Component Lifecycle Hooks</h1>
+  </header>
+
+  <section class="controls-card">
+    <div class="control-item">
+      <label for="deptSelect">Change &#64;Input() selectedDepartment (triggers ngOnChanges):</label>
+      <select id="deptSelect" [(ngModel)]="selectedDepartment">
+        @for (dept of departments; track dept) {
+          <option [value]="dept">{{ dept }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="control-item">
+      <label for="cohortInput">Change &#64;Input() cohortNote:</label>
+      <input id="cohortInput" type="text" [(ngModel)]="cohortNote" />
+    </div>
+
+    <button type="button" class="toggle-btn" (click)="toggleComponent()">
+      {{ showLifecycleComponent ? 'Destroy Component (ngOnDestroy)' : 'Mount Component (ngOnInit)' }}
+    </button>
+  </section>
+
+  @if (showLifecycleComponent) {
+    <app-lifecycle-demo
+      [selectedDepartment]="selectedDepartment"
+      [cohortNote]="cohortNote"
+      (lifecycleNotice)="onLifecycleNotice($event)"
+    >
+      <p #projectedNote>
+        Projected Content: Live status for <strong>{{ cohortNote }}</strong> ({{ selectedDepartment }}).
+      </p>
+    </app-lifecycle-demo>
+  } @else {
+    <div class="destroyed-banner">
+      LifecycleDemoComponent is currently unmounted. Click "Mount Component" to re-run initialization hooks.
+    </div>
+  }
+
+  @if (parentLogs.length > 0) {
+    <section class="destroy-log">
+      <h3>Cleanup Events Reported by Child</h3>
+      <ul>
+        @for (log of parentLogs; track $index) {
+          <li>{{ log }}</li>
+        }
+      </ul>
+    </section>
+  }
+</main>

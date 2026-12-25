@@ -1,0 +1,24 @@
+<section class="child-box">
+  <h3>ChildComponent (&#64;Input &amp; &#64;Output Demo)</h3>
+  <p>
+    <strong>Received from Parent (&#64;Input):</strong> {{ parentAnnouncement }}
+  </p>
+
+  @if (selectedStudent) {
+    <p class="selected-banner">
+      Currently inspecting: <strong>{{ selectedStudent.studentName }}</strong>
+      ({{ selectedStudent.department }} &mdash; {{ selectedStudent.marks }} marks)
+    </p>
+  } @else {
+    <p class="muted">Select any StudentCard below to inspect details here.</p>
+  }
+
+  <div class="reply-row">
+    <input
+      type="text"
+      [(ngModel)]="replyMessage"
+      placeholder="Send message back to ParentComponent via @Output"
+    />
+    <button type="button" (click)="sendReply()">Emit to Parent</button>
+  </div>
+</section>

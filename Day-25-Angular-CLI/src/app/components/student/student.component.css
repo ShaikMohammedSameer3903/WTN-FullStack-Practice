@@ -1,0 +1,22 @@
+.subtitle {
+  color: #475569;
+  margin-bottom: 1rem;
+}
+
+.student-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.student-table th,
+.student-table td {
+  text-align: left;
+  padding: 0.7rem 0.75rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.student-table th {
+  background: #f8fafc;
+  color: #0f172a;
+  font-weight: 600;
+}

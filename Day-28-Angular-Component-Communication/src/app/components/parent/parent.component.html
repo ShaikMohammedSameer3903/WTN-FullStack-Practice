@@ -1,0 +1,37 @@
+<section class="parent-panel">
+  <h2>ParentComponent</h2>
+  <div class="parent-controls">
+    <label for="announcementInput">Announcement passed to Child (&#64;Input):</label>
+    <input id="announcementInput" type="text" [(ngModel)]="announcement" />
+  </div>
+
+  <!-- Parent -> Child (@Input) and Child -> Parent (@Output) -->
+  <app-child
+    [parentAnnouncement]="announcement"
+    [selectedStudent]="selectedStudent"
+    (notifyParent)="handleChildNotification($event)"
+  />
+
+  <h3>Reusable StudentCard Grid ({{ students.length }} cards)</h3>
+  <div class="cards-grid">
+    @for (student of students; track student.studentId) {
+      <app-student-card
+        [student]="student"
+        [isSelected]="selectedStudent?.studentId === student.studentId"
+        (selectStudent)="handleStudentSelected($event)"
+        (awardBonus)="handleAwardBonus($event)"
+      />
+    }
+  </div>
+
+  @if (childNotifications.length > 0) {
+    <div class="event-feed">
+      <h4>Parent Event Feed (received via &#64;Output EventEmitter)</h4>
+      <ul>
+        @for (note of childNotifications; track $index) {
+          <li>{{ note }}</li>
+        }
+      </ul>
+    </div>
+  }
+</section>

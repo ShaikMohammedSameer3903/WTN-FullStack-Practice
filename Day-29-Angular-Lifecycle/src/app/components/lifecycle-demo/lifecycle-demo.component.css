@@ -1,0 +1,56 @@
+.lifecycle-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 1.5rem;
+}
+
+.lifecycle-card h2 {
+  margin: 0;
+}
+
+.subtitle {
+  color: #475569;
+  margin: 0.35rem 0 1rem;
+}
+
+.projected-box {
+  background: #f0fdf4;
+  border: 1px dashed #86efac;
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  margin-bottom: 1rem;
+}
+
+.student-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 1.25rem;
+}
+
+.student-table th,
+.student-table td {
+  text-align: left;
+  padding: 0.65rem 0.75rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.student-table th {
+  background: #f8fafc;
+}
+
+.hook-history {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+.hook-history h3 {
+  margin-top: 0;
+}
+
+.hint {
+  font-size: 0.85rem;
+  color: #64748b;
+}

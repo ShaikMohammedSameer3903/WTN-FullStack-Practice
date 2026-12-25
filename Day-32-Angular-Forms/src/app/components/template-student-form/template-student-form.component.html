@@ -1,0 +1,93 @@
+<section class="form-card">
+  <h2>Template-Driven Form (FormsModule)</h2>
+  <p class="subtitle">Uses <code>[(ngModel)]</code> with HTML validation directives.</p>
+
+  <form #studentForm="ngForm" (ngSubmit)="onSubmit(studentForm)" novalidate>
+    <div class="field">
+      <label for="tdName">Student Name</label>
+      <input
+        id="tdName"
+        name="studentName"
+        type="text"
+        [(ngModel)]="model.studentName"
+        #nameCtrl="ngModel"
+        required
+        minlength="3"
+        pattern="^[A-Za-z ]+$"
+        placeholder="e.g. Aarav Sharma"
+      />
+      @if (nameCtrl.invalid && (nameCtrl.touched || studentForm.submitted)) {
+        <div class="err-msg">
+          @if (nameCtrl.errors?.['required']) { <span>Student name is required.</span> }
+          @if (nameCtrl.errors?.['minlength']) { <span>Name must be at least 3 characters.</span> }
+          @if (nameCtrl.errors?.['pattern']) { <span>Only letters and spaces are allowed.</span> }
+        </div>
+      }
+    </div>
+
+    <div class="field">
+      <label for="tdDept">Department</label>
+      <select id="tdDept" name="department" [(ngModel)]="model.department" required #deptCtrl="ngModel">
+        @for (dept of departments; track dept) {
+          <option [value]="dept">{{ dept }}</option>
+        }
+      </select>
+      @if (deptCtrl.invalid && deptCtrl.touched) {
+        <div class="err-msg">Department is required.</div>
+      }
+    </div>
+
+    <div class="field">
+      <label for="tdEmail">Email</label>
+      <input
+        id="tdEmail"
+        name="email"
+        type="email"
+        [(ngModel)]="model.email"
+        #emailCtrl="ngModel"
+        required
+        email
+        placeholder="aarav.sharma@wipro.edu"
+      />
+      @if (emailCtrl.invalid && (emailCtrl.touched || studentForm.submitted)) {
+        <div class="err-msg">
+          @if (emailCtrl.errors?.['required']) { <span>Email is required.</span> }
+          @if (emailCtrl.errors?.['email']) { <span>Enter a valid email address.</span> }
+        </div>
+      }
+    </div>
+
+    <div class="field">
+      <label for="tdMarks">Marks (0 - 100)</label>
+      <input
+        id="tdMarks"
+        name="marks"
+        type="number"
+        [(ngModel)]="model.marks"
+        #marksCtrl="ngModel"
+        required
+        [min]="0"
+        [max]="100"
+      />
+      @if (marksCtrl.invalid && (marksCtrl.touched || studentForm.submitted)) {
+        <div class="err-msg">
+          @if (marksCtrl.errors?.['required']) { <span>Marks are required.</span> }
+          @if (marksCtrl.errors?.['min'] || marksCtrl.errors?.['max']) {
+            <span>Marks must be between 0 and 100.</span>
+          }
+        </div>
+      }
+    </div>
+
+    @if (successMessage) {
+      <p class="alert success">{{ successMessage }}</p>
+    }
+    @if (errorMessage) {
+      <p class="alert error">{{ errorMessage }}</p>
+    }
+
+    <button type="submit" [disabled]="isSubmitting">
+      {{ isSubmitting ? 'Submitting...' : 'Register (Template-Driven)' }}
+    </button>
+  </form>
+</section>

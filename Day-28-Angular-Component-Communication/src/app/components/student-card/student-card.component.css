@@ -1,0 +1,77 @@
+.student-card {
+  background: #ffffff;
+  border: 2px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 1rem;
+  transition: border-color 0.2s ease, transform 0.15s ease;
+}
+
+.student-card.selected {
+  border-color: #2563eb;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.14);
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.dept-tag {
+  background: #f1f5f9;
+  color: #1e293b;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+}
+
+.id-label {
+  color: #64748b;
+  font-size: 0.8rem;
+}
+
+.student-card h4 {
+  margin: 0.25rem 0;
+}
+
+.email {
+  margin: 0 0 0.5rem;
+  color: #475569;
+  font-size: 0.85rem;
+}
+
+.marks {
+  margin: 0 0 0.85rem;
+}
+
+.card-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.card-actions button {
+  flex: 1;
+  padding: 0.45rem 0.65rem;
+  border-radius: 6px;
+  border: 1px solid #cbd5e1;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.btn-select {
+  background: #0f172a;
+  color: #ffffff;
+  border-color: #0f172a;
+}
+
+.btn-bonus {
+  background: #ffffff;
+  color: #1e40af;
+}
+
+.btn-bonus:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

@@ -1,0 +1,48 @@
+.home-hero {
+  margin-bottom: 1.5rem;
+}
+
+.home-hero h2 {
+  margin-top: 0;
+  color: #0f172a;
+}
+
+.cta-btn {
+  display: inline-block;
+  margin-top: 0.75rem;
+  background: #2563eb;
+  color: #ffffff;
+  text-decoration: none;
+  padding: 0.55rem 1rem;
+  border-radius: 6px;
+  font-weight: 500;
+}
+
+.cta-btn:hover {
+  background: #1d4ed8;
+}
+
+.structure-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.structure-item {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 0.9rem;
+}
+
+.structure-item code {
+  font-weight: 700;
+  color: #1d4ed8;
+}
+
+.structure-item p {
+  margin: 0.4rem 0 0;
+  font-size: 0.9rem;
+  color: #475569;
+}

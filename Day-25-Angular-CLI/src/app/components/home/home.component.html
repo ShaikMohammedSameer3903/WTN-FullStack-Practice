@@ -1,0 +1,17 @@
+<section class="card home-hero">
+  <h2>{{ welcomeHeading }}</h2>
+  <p>{{ description }}</p>
+  <a class="cta-btn" routerLink="/students">View Student Component</a>
+</section>
+
+<section class="card structure-section">
+  <h3>Angular Workspace File Guide</h3>
+  <div class="structure-grid">
+    @for (item of workspaceStructure; track item.name) {
+      <article class="structure-item">
+        <code>{{ item.name }}</code>
+        <p>{{ item.purpose }}</p>
+      </article>
+    }
+  </div>
+</section>

@@ -1,0 +1,47 @@
+<section class="lifecycle-card">
+  <div class="top-row">
+    <div>
+      <h2 #rosterHeading>Lifecycle-Tracked Student Roster ({{ cohortNote }})</h2>
+      <p class="subtitle">
+        Active department filter: <strong>{{ selectedDepartment }}</strong> &bull;
+        Timer running in <code>ngOnInit</code>: <strong>{{ activeSeconds }}s</strong>
+      </p>
+    </div>
+  </div>
+
+  <!-- Projected content slot for ngAfterContentInit / ngAfterContentChecked -->
+  <div class="projected-box">
+    <ng-content />
+  </div>
+
+  <table class="student-table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Department</th>
+        <th>Marks</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (student of visibleRecords; track student.studentId) {
+        <tr>
+          <td>{{ student.studentId }}</td>
+          <td>{{ student.studentName }}</td>
+          <td>{{ student.department }}</td>
+          <td>{{ student.marks }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+
+  <div class="hook-history">
+    <h3>Input &amp; Initialization Events</h3>
+    <p class="hint">Open Browser DevTools Console to see all 8 hooks logged in sequence.</p>
+    <ul>
+      @for (entry of changeHistory; track $index) {
+        <li>{{ entry }}</li>
+      }
+    </ul>
+  </div>
+</section>

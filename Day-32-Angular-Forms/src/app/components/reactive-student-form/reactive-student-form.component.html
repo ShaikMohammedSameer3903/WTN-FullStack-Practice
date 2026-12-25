@@ -1,0 +1,79 @@
+<section class="form-card">
+  <h2>Reactive Form (ReactiveFormsModule)</h2>
+  <p class="subtitle">Uses <code>FormBuilder</code>, <code>FormGroup</code>, and <code>Validators</code>.</p>
+
+  <form [formGroup]="registrationForm" (ngSubmit)="onSubmit()" novalidate>
+    <div class="field">
+      <label for="rfName">Student Name</label>
+      <input
+        id="rfName"
+        type="text"
+        formControlName="studentName"
+        placeholder="e.g. Priya Nair"
+      />
+      @if (getControl('studentName')?.invalid && getControl('studentName')?.touched) {
+        <div class="err-msg">
+          @if (getControl('studentName')?.errors?.['required']) { <span>Student name is required.</span> }
+          @if (getControl('studentName')?.errors?.['minlength']) {
+            <span>Name must be at least 3 characters.</span>
+          }
+          @if (getControl('studentName')?.errors?.['pattern']) {
+            <span>Only letters and spaces are allowed.</span>
+          }
+        </div>
+      }
+    </div>
+
+    <div class="field">
+      <label for="rfDept">Department</label>
+      <select id="rfDept" formControlName="department">
+        @for (dept of departments; track dept) {
+          <option [value]="dept">{{ dept }}</option>
+        }
+      </select>
+      @if (getControl('department')?.invalid && getControl('department')?.touched) {
+        <div class="err-msg">Department is required.</div>
+      }
+    </div>
+
+    <div class="field">
+      <label for="rfEmail">Email</label>
+      <input
+        id="rfEmail"
+        type="email"
+        formControlName="email"
+        placeholder="priya.nair@wipro.edu"
+      />
+      @if (getControl('email')?.invalid && getControl('email')?.touched) {
+        <div class="err-msg">
+          @if (getControl('email')?.errors?.['required']) { <span>Email is required.</span> }
+          @if (getControl('email')?.errors?.['email']) { <span>Enter a valid email address.</span> }
+        </div>
+      }
+    </div>
+
+    <div class="field">
+      <label for="rfMarks">Marks (0 - 100)</label>
+      <input id="rfMarks" type="number" formControlName="marks" />
+      @if (getControl('marks')?.invalid && getControl('marks')?.touched) {
+        <div class="err-msg">
+          @if (getControl('marks')?.errors?.['required']) { <span>Marks are required.</span> }
+          @if (getControl('marks')?.errors?.['min'] || getControl('marks')?.errors?.['max']) {
+            <span>Marks must be between 0 and 100.</span>
+          }
+        </div>
+      }
+    </div>
+
+    @if (successMessage) {
+      <p class="alert success">{{ successMessage }}</p>
+    }
+    @if (errorMessage) {
+      <p class="alert error">{{ errorMessage }}</p>
+    }
+
+    <button type="submit" [disabled]="isSubmitting">
+      {{ isSubmitting ? 'Submitting...' : 'Register (Reactive)' }}
+    </button>
+  </form>
+</section>

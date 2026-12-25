@@ -1,0 +1,118 @@
+.app-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.toolbar-title {
+  margin-left: 0.5rem;
+  font-weight: 600;
+}
+
+.spacer {
+  flex: 1 1 auto;
+}
+
+.sidenav-container {
+  min-height: calc(100vh - 64px);
+}
+
+.app-sidenav {
+  width: 260px;
+  padding: 1rem;
+  border-right: 1px solid #e2e8f0;
+  background: #ffffff;
+}
+
+.nav-section h3,
+.auth-section h3 {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #64748b;
+  margin-bottom: 0.5rem;
+}
+
+.nav-btn {
+  width: 100%;
+  justify-content: flex-start;
+  margin-bottom: 0.35rem;
+}
+
+.nav-btn.active {
+  background: #e0e7ff;
+  color: #1e40af;
+}
+
+.auth-section {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid #e2e8f0;
+}
+
+.auth-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.main-content {
+  padding: 1.5rem;
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.kpi-card {
+  padding: 1rem 1.25rem;
+}
+
+.kpi-label {
+  font-size: 0.82rem;
+  color: #64748b;
+}
+
+.kpi-value {
+  display: block;
+  font-size: 1.65rem;
+  margin-top: 0.25rem;
+  color: #0f172a;
+}
+
+.warning-banner {
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid #fde68a;
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+}
+
+.table-card {
+  padding: 1rem 1.25rem;
+}
+
+.table-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.filter-field {
+  min-width: 280px;
+  flex: 1;
+}
+
+.table-scroll {
+  overflow-x: auto;
+}

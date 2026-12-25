@@ -1,0 +1,24 @@
+<article class="student-card" [class.selected]="isSelected">
+  <div class="card-top">
+    <span class="dept-tag">{{ student.department }}</span>
+    <span class="id-label">#{{ student.studentId }}</span>
+  </div>
+
+  <h4>{{ student.studentName }}</h4>
+  <p class="email">{{ student.email }}</p>
+  <p class="marks">Marks: <strong>{{ student.marks }} / 100</strong></p>
+
+  <div class="card-actions">
+    <button type="button" class="btn-select" (click)="onSelect()">
+      {{ isSelected ? 'Selected' : 'Inspect' }}
+    </button>
+    <button
+      type="button"
+      class="btn-bonus"
+      [disabled]="student.marks >= 100"
+      (click)="onAwardBonus()"
+    >
+      +2 Bonus
+    </button>
+  </div>
+</article>

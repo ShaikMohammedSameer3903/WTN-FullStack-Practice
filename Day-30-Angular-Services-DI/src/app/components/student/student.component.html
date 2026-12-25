@@ -1,0 +1,86 @@
+<div class="layout-grid">
+  <!-- Add / Update Form -->
+  <section class="card">
+    <h2>{{ editingId !== null ? 'Update Student #' + editingId : 'Add New Student' }}</h2>
+    <form (ngSubmit)="saveStudent()" class="form-stack">
+      <label>
+        <span>Student Name</span>
+        <input type="text" name="studentName" [(ngModel)]="formModel.studentName" required />
+      </label>
+      <label>
+        <span>Department</span>
+        <select name="department" [(ngModel)]="formModel.department">
+          @for (dept of departments; track dept) {
+            <option [value]="dept">{{ dept }}</option>
+          }
+        </select>
+      </label>
+      <label>
+        <span>Email</span>
+        <input type="email" name="email" [(ngModel)]="formModel.email" required />
+      </label>
+      <label>
+        <span>Marks (0-100)</span>
+        <input type="number" name="marks" min="0" max="100" [(ngModel)]="formModel.marks" />
+      </label>
+
+      <div class="form-actions">
+        <button type="submit" class="btn primary">
+          {{ editingId !== null ? 'Update Student' : 'Add Student' }}
+        </button>
+        @if (editingId !== null) {
+          <button type="button" class="btn outline" (click)="cancelEdit()">Cancel</button>
+        }
+      </div>
+    </form>
+
+    @if (statusMessage) {
+      <p class="status-banner">{{ statusMessage }}</p>
+    }
+
+    @if (inspectedStudent) {
+      <div class="inspect-box">
+        <h3>Inspected Student (getStudentById)</h3>
+        <p><strong>ID:</strong> {{ inspectedStudent.studentId }}</p>
+        <p><strong>Name:</strong> {{ inspectedStudent.studentName }}</p>
+        <p><strong>Department:</strong> {{ inspectedStudent.department }}</p>
+        <p><strong>Email:</strong> {{ inspectedStudent.email }}</p>
+        <p><strong>Marks:</strong> {{ inspectedStudent.marks }}</p>
+      </div>
+    }
+  </section>
+
+  <!-- Student Table -->
+  <section class="card">
+    <h2>Students from StudentService ({{ students.length }})</h2>
+    <table class="student-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Dept</th>
+          <th>Marks</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (student of students; track student.studentId) {
+          <tr>
+            <td>{{ student.studentId }}</td>
+            <td>
+              <strong>{{ student.studentName }}</strong>
+              <div class="sub">{{ student.email }}</div>
+            </td>
+            <td>{{ student.department }}</td>
+            <td>{{ student.marks }}</td>
+            <td class="row-actions">
+              <button type="button" class="btn sm" (click)="inspectStudent(student.studentId)">View</button>
+              <button type="button" class="btn sm" (click)="startEdit(student)">Edit</button>
+              <button type="button" class="btn sm danger" (click)="deleteStudent(student.studentId)">Delete</button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </section>
+</div>

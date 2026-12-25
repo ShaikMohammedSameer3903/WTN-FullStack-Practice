@@ -1,0 +1,137 @@
+<section class="controls card">
+  <div class="filter-group">
+    <label for="deptFilter">Filter by Department:</label>
+    <select id="deptFilter" [(ngModel)]="selectedDepartment">
+      @for (dept of departments; track dept) {
+        <option [value]="dept">{{ dept }}</option>
+      }
+    </select>
+  </div>
+
+  <div class="mode-toggle">
+    <span>Control Flow Syntax:</span>
+    <button
+      type="button"
+      [ngClass]="{ active: syntaxMode === 'modern' }"
+      (click)="syntaxMode = 'modern'"
+    >
+      Modern (&#64;if / &#64;for / &#64;switch)
+    </button>
+    <button
+      type="button"
+      [ngClass]="{ active: syntaxMode === 'legacy' }"
+      (click)="syntaxMode = 'legacy'"
+    >
+      Classic (*ngIf / *ngFor / *ngSwitch)
+    </button>
+  </div>
+</section>
+
+<!-- Modern Built-in Control Flow (@if / @for / @switch) -->
+@if (syntaxMode === 'modern') {
+  <section class="card">
+    <h2>Modern Angular Control Flow (&#64;if, &#64;for, &#64;switch) + Pipes</h2>
+
+    @if (filteredStudents.length > 0) {
+      <table class="student-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Name (UpperCasePipe)</th>
+            <th>Department</th>
+            <th>Email (LowerCasePipe)</th>
+            <th>Marks &amp; Progress (ngStyle)</th>
+            <th>CGPA (DecimalPipe)</th>
+            <th>Scholarship (CurrencyPipe)</th>
+            <th>Enrolled (DatePipe)</th>
+            <th>Standing (&#64;switch + ngClass)</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (student of filteredStudents; track student.studentId) {
+            <tr>
+              <td>{{ student.studentId }}</td>
+              <td>{{ student.studentName | uppercase }}</td>
+              <td>{{ student.department }}</td>
+              <td>{{ student.email | lowercase }}</td>
+              <td>
+                <div class="marks-cell">
+                  <span>{{ student.marks }}%</span>
+                  <div class="bar-track">
+                    <div
+                      class="bar-fill"
+                      [ngStyle]="{
+                        width: student.marks + '%',
+                        backgroundColor: student.marks >= 85 ? '#16a34a' : student.marks >= 60 ? '#2563eb' : '#dc2626'
+                      }"
+                    ></div>
+                  </div>
+                </div>
+              </td>
+              <td>{{ student.cgpa | number: '1.2-2' }}</td>
+              <td>{{ student.scholarshipFee | currency: 'INR' : 'symbol' : '1.0-0' }}</td>
+              <td>{{ student.enrolledDate | date: 'mediumDate' }}</td>
+              <td>
+                @switch (getStanding(student.marks)) {
+                  @case ('distinction') {
+                    <span class="pill" [ngClass]="'pill-distinction'">Distinction</span>
+                  }
+                  @case ('merit') {
+                    <span class="pill" [ngClass]="'pill-merit'">Merit Pass</span>
+                  }
+                  @default {
+                    <span class="pill" [ngClass]="'pill-alert'">Needs Support</span>
+                  }
+                }
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    } @else {
+      <p class="empty-state">No students found in department "{{ selectedDepartment }}".</p>
+    }
+  </section>
+}
+
+<!-- Classic Structural Directives Comparison (*ngIf / *ngFor / *ngSwitch) -->
+<section class="card" *ngIf="syntaxMode === 'legacy'">
+  <h2>Classic Structural Directives (*ngIf, *ngFor, *ngSwitch) Comparison</h2>
+
+  <table class="student-table" *ngIf="filteredStudents.length > 0; else emptyLegacy">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Department</th>
+        <th>Email</th>
+        <th>Marks</th>
+        <th>CGPA</th>
+        <th>Scholarship</th>
+        <th>Enrolled</th>
+        <th>Standing (*ngSwitch)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let student of filteredStudents">
+        <td>{{ student.studentId }}</td>
+        <td>{{ student.studentName | uppercase }}</td>
+        <td>{{ student.department }}</td>
+        <td>{{ student.email | lowercase }}</td>
+        <td>{{ student.marks }}%</td>
+        <td>{{ student.cgpa | number: '1.2-2' }}</td>
+        <td>{{ student.scholarshipFee | currency: 'INR' : 'symbol' : '1.0-0' }}</td>
+        <td>{{ student.enrolledDate | date: 'mediumDate' }}</td>
+        <td [ngSwitch]="getStanding(student.marks)">
+          <span *ngSwitchCase="'distinction'" class="pill pill-distinction">Distinction</span>
+          <span *ngSwitchCase="'merit'" class="pill pill-merit">Merit Pass</span>
+          <span *ngSwitchDefault class="pill pill-alert">Needs Support</span>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <ng-template #emptyLegacy>
+    <p class="empty-state">No students found in department "{{ selectedDepartment }}".</p>
+  </ng-template>
+</section>

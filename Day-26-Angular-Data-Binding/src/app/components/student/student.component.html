@@ -1,0 +1,114 @@
+<div class="profile-layout">
+  <!-- Student Profile Page Card (Interpolation & Property Binding) -->
+  <section class="card profile-card">
+    <div class="profile-header">
+      <!-- 2. Property Binding [src] & [alt] -->
+      <img class="avatar" [src]="avatarUrl" [alt]="studentName + ' avatar'" />
+      <div>
+        <!-- 1. Interpolation {{ }} -->
+        <h2>{{ studentName }}</h2>
+        <p class="meta">ID #{{ studentId }} &bull; {{ department }} Department</p>
+        <span class="status-pill" [class.inactive]="!isEnrollmentActive">
+          {{ isEnrollmentActive ? 'Active Student' : 'Inactive' }}
+        </span>
+      </div>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-box">
+        <span class="label">Marks</span>
+        <strong>{{ marks }} / 100</strong>
+      </div>
+      <div class="stat-box">
+        <span class="label">Grade</span>
+        <strong>{{ grade }}</strong>
+      </div>
+      <div class="stat-box">
+        <span class="label">CGPA</span>
+        <strong>{{ cgpa }}</strong>
+      </div>
+    </div>
+
+    <!-- Property Binding on style.width.% -->
+    <div class="progress-wrapper">
+      <div class="progress-label">
+        <span>Performance Meter</span>
+        <span>{{ marks }}%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" [style.width.%]="marks"></div>
+      </div>
+    </div>
+
+    <p class="bio"><strong>Email:</strong> {{ email }}</p>
+    <p class="bio"><strong>Bio:</strong> {{ bio }}</p>
+
+    <!-- 3. Event Binding (click) & Property Binding [disabled] -->
+    <div class="actions">
+      <button
+        type="button"
+        class="btn primary"
+        [disabled]="isBonusDisabled"
+        [title]="isBonusDisabled ? 'Cannot add bonus when inactive or at 100' : 'Add +2 bonus marks'"
+        (click)="addBonusMarks()"
+      >
+        +2 Bonus Marks
+      </button>
+      <button type="button" class="btn secondary" (click)="toggleEnrollment()">
+        Toggle Status
+      </button>
+      <button type="button" class="btn outline" (click)="resetProfile()">
+        Reset Profile
+      </button>
+    </div>
+
+    <p class="event-log"><strong>Event Log:</strong> {{ lastEventMessage }}</p>
+  </section>
+
+  <!-- Live Editor Card (4. Two-Way Binding [(ngModel)]) -->
+  <section class="card editor-card">
+    <h3>Edit Student Profile (Two-Way Binding)</h3>
+    <p class="hint">
+      Uses <code>[(ngModel)]</code> from <code>FormsModule</code> to sync inputs with the Student Profile live.
+    </p>
+
+    <div class="form-group">
+      <label for="studentName">Student Name</label>
+      <input
+        id="studentName"
+        type="text"
+        [(ngModel)]="studentName"
+        (input)="onNameInput()"
+        placeholder="Enter full name"
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="department">Department</label>
+      <select
+        id="department"
+        [ngModel]="department"
+        (ngModelChange)="onDepartmentChange($event)"
+      >
+        @for (dept of departments; track dept) {
+          <option [value]="dept">{{ dept }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="email">Email Address</label>
+      <input id="email" type="email" [(ngModel)]="email" placeholder="student@wipro.edu" />
+    </div>
+
+    <div class="form-group">
+      <label for="marks">Marks (0 - 100)</label>
+      <input id="marks" type="number" min="0" max="100" [(ngModel)]="marks" />
+    </div>
+
+    <div class="form-group">
+      <label for="bio">Profile Bio</label>
+      <textarea id="bio" rows="3" [(ngModel)]="bio"></textarea>
+    </div>
+  </section>
+</div>
