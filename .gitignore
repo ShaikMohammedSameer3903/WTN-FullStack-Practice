@@ -17,10 +17,14 @@ application-local.properties
 *.jar
 *.war
 
-# Frontend / Node
+# Frontend / Node / Angular
 **/node_modules/
 **/dist/
 **/.vite/
+**/.angular/
+
+# Documentation
+*.md
 
 # IDE & OS
 .idea/
